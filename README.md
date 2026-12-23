@@ -2,9 +2,15 @@
 
 # El Taller de Valen 🛠️
 
-**Pasa, este taller es para mi comunidad.** Aquí voy dejando las herramientas que construyo con inteligencia artificial, explicadas fácil, para que las uses en tu negocio aunque no sepas nada de tecnología.
+## ¡Hola! Qué bueno que llegaste 👋
 
-Soy **Valentina Botero**, ingeniera industrial. Me gusta probar, aprender y compartir lo que sí funciona.
+Soy **Valen**. Este es mi taller, y la puerta está abierta para ti.
+
+Aquí comparto **todo lo que voy aprendiendo**: lo nuevo que va saliendo en inteligencia artificial, herramientas que sí sirven para tu negocio y para tu día a día, y trucos que a mí me hubiera encantado que me contaran antes.
+
+No tienes que saber de tecnología. Te lo explico **paso a paso y sin palabras raras**, como se lo explicaría a una amiga con un café en la mano ☕
+
+Yo pruebo, me enredo, lo vuelvo a intentar... y cuando funciona, **lo dejo aquí para que tú lo uses**.
 
 📲 **Sígueme en Instagram:** [@valenbotero_oficial](https://www.instagram.com/valenbotero_oficial/)
 
