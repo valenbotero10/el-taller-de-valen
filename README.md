@@ -6,6 +6,8 @@
 
 Soy **Valentina Botero**, ingeniera industrial. Me gusta probar, aprender y compartir lo que sí funciona.
 
+📲 **Sígueme en Instagram:** [@valenbotero_oficial](https://www.instagram.com/valenbotero_oficial/)
+
 ## ¿Qué hay en el taller?
 
 | Herramienta | Para qué te sirve | Estado |
@@ -18,7 +20,7 @@ Cada herramienta tiene **su propia carpeta**, con instrucciones paso a paso.
 
 1. Entra a la carpeta de la herramienta que quieres.
 2. Lee sus instrucciones. Están escritas en pasos cortos.
-3. Si te enredas, escríbeme en mis redes. Para eso estoy.
+3. Si te enredas, escríbeme en Instagram: [@valenbotero_oficial](https://www.instagram.com/valenbotero_oficial/). Para eso estoy.
 
 ## Antes de usar
 
