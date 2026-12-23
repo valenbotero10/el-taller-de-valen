@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis cuentas</title>
+<meta name="theme-color" content="#2B1A14">
+<meta name="apple-mobile-web-app-title" content="Mis cuentas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<style>
+@font-face{font-family:Jakarta;src:url(fonts/jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Titulo;src:url(fonts/serif.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--choco:#2B1A14;--crema:#F5EEE3;--terra:#C2603E;--arenac:#E6D3BA;--arena:#C9A98B;--rosa:#F0CFC8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jakarta,system-ui,sans-serif;background:var(--crema);color:var(--choco);padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 110px);max-width:520px;margin:0 auto}
+h1{font-size:30px;font-weight:800}
+h1 em,h2 em{font-family:Titulo,serif;font-weight:400;color:var(--terra)}
+h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.mes{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.mes button{width:44px;height:44px;border-radius:50%;background:var(--arenac);font-size:20px}
+.saldo{background:var(--choco);color:var(--crema);border-radius:24px;padding:20px}
+.saldo small{display:block;font-size:14px}
+.saldo strong{display:block;font-size:42px;font-weight:800;margin:2px 0 12px;overflow-wrap:anywhere}
+.saldo.rojo strong{color:var(--rosa)}
+.fila{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.saldo button{margin-top:14px;background:var(--terra);color:#fff;border-radius:99px;padding:11px 18px;font-weight:700}
+.aviso{background:var(--rosa);border-radius:16px;padding:14px;margin-top:14px;font-size:15px}
+.cajon{background:var(--arenac);border-radius:18px;padding:14px;margin-bottom:10px}
+.cajon.mayor{background:var(--rosa);outline:3px solid var(--terra)}
+.cajon p{font-size:13px}
+.barra{height:8px;border-radius:9px;background:var(--crema);margin-top:10px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--terra)}
+.gasto{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 2px;border-bottom:1px solid var(--arena)}
+.gasto span{flex:1;min-width:0;overflow-wrap:anywhere}
+.gasto small{display:block;font-size:13px;opacity:.75}
+.vacio{font-size:15px;padding:8px 0}
+.mas{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);background:var(--terra);color:#fff;font-weight:800;font-size:18px;border-radius:99px;padding:17px 30px;white-space:nowrap;box-shadow:0 8px 22px rgba(43,26,20,.3)}
+.copia{margin-top:30px;font-size:14px}
+.copia button,.copia label{display:inline-block;background:var(--arenac);border-radius:99px;padding:10px 16px;margin:8px 6px 0 0;cursor:pointer;font-weight:600}
+dialog{border:0;border-radius:24px;background:var(--crema);color:var(--choco);padding:20px;width:min(92vw,440px);margin:auto}
+dialog::backdrop{background:rgba(43,26,20,.6)}
+dialog h3{font-size:20px;margin-bottom:12px}
+label.t{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input[type=text]{width:100%;background:#fff;border:2px solid var(--arena);border-radius:14px;padding:12px;font-size:18px}
+.op{display:block;width:100%;text-align:left;background:var(--arenac);border:2px solid transparent;border-radius:14px;padding:11px 12px;margin-bottom:7px;font-weight:700}
+.op small{display:block;font-weight:400;font-size:13px}
+.op[aria-pressed=true]{background:var(--rosa);border-color:var(--terra)}
+.acciones{display:flex;gap:8px;margin-top:16px}
+.acciones button{flex:1;border-radius:99px;padding:13px;font-weight:800;background:var(--arenac)}
+.acciones .ok{background:var(--choco);color:var(--crema)}
+.borrar{display:block;margin:14px auto 0;color:#9c3d1f;font-weight:700;text-decoration:underline}
+.error{color:#9c3d1f;font-size:14px;margin-top:8px;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Mis <em>cuentas</em></h1>
+<div class="mes">
+  <button id="antes" aria-label="Mes anterior">‹</button>
+  <b id="nombreMes"></b>
+  <button id="despues" aria-label="Mes siguiente">›</button>
+</div>
+<section class="saldo" id="saldo">
+  <small>Te queda este mes</small>
+  <strong id="queda"></strong>
+  <div class="fila"><span>Entró: <b id="entro"></b></span><span>Gastaste: <b id="gaste"></b></span></div>
+  <button id="btnIngreso"></button>
+</section>
+<div class="aviso" id="aviso" hidden></div>
+<h2>Tus <em>tres cajones</em></h2>
+<div id="cajones"></div>
+<h2>Tus gastos</h2>
+<div id="lista"></div>
+<div class="copia">
+  <b>Tus datos viven solo en este celular.</b> Guarda una copia de vez en cuando, por si cambias de teléfono.<br>
+  <button id="exportar">Guardar copia</button>
+  <label for="importar">Traer una copia</label>
+  <input type="file" id="importar" accept=".json,application/json" hidden>
+</div>
+<button class="mas" id="nuevo">+ Anotar gasto</button>
+
+<dialog id="dGasto">
+  <form id="fGasto" novalidate>
+    <h3 id="tGasto"></h3>
+    <label class="t" for="monto">¿Cuánto fue?</label>
+    <input type="text" id="monto" inputmode="numeric" autocomplete="off" placeholder="0">
+    <label class="t">¿En qué cajón va?</label>
+    <div id="opciones"></div>
+    <label class="t" for="nota">¿Qué fue? (si quieres)</label>
+    <input type="text" id="nota" maxlength="60" autocomplete="off">
+    <p class="error" id="eGasto" hidden></p>
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
+    <button type="button" class="borrar" id="borrar">Borrar este gasto</button>
+  </form>
+</dialog>
+
+<dialog id="dIngreso">
+  <form id="fIngreso" novalidate>
+    <h3>¿Cuánta plata te entra este mes?</h3>
+    <input type="text" id="ingreso" inputmode="numeric" autocomplete="off" placeholder="0">
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
+  </form>
+</dialog>
+
+<script>
+const CAJONES = {
+  fijos:  ["Gastos fijos", "Lo que pagas sí o sí: arriendo, servicios, internet."],
+  repiten:["Gastos que se repiten", "Suscripciones, domicilios, transporte, mercado."],
+  nada:   ["Gastos de la nada", "Un regalo, un arreglo, el médico."]
+};
+const LLAVE = "mis-cuentas-v1";
+const $ = id => document.getElementById(id);
+const plata = n => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("es-CO");
+const aNumero = t => Number(t.replace(/\D/g, "").slice(0, 12));
+const mesDe = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+
+// Revisa lo que viene del teléfono o de una copia antes de usarlo.
+function limpiar(x) {
+  const d = { ingresos: {}, gastos: [] };
+  if (!x || typeof x !== "object" || !Array.isArray(x.gastos)) return null;
+  for (const [mes, v] of Object.entries(x.ingresos || {}))
+    if (/^\d{4}-\d{2}$/.test(mes) && Number.isFinite(v) && v >= 0) d.ingresos[mes] = v;
+  for (const g of x.gastos)
+    if (g && Number.isFinite(g.monto) && g.monto > 0 && Object.hasOwn(CAJONES, g.cajon) && /^\d{4}-\d{2}-\d{2}$/.test(g.fecha))
+      d.gastos.push({ id: String(g.id), monto: g.monto, cajon: g.cajon, nota: String(g.nota || "").slice(0, 60), fecha: g.fecha });
+  return d;
+}
+
+let datos = { ingresos: {}, gastos: [] };
+let dano = false;
+try {
+  const t = localStorage.getItem(LLAVE);
+  if (t) { datos = limpiar(JSON.parse(t)); if (!datos) throw 0; }
+} catch { dano = true; datos = { ingresos: {}, gastos: [] }; }
+
+function guardar() {
+  try { localStorage.setItem(LLAVE, JSON.stringify(datos)); }
+  catch { alert("No pude guardar. Revisa que no estés en modo privado o de incógnito."); }
+}
+
+let ver = new Date(); ver.setDate(1);
+let editando = null, cajon = null;
+
+function el(tag, texto, clase) {
+  const e = document.createElement(tag);
+  if (texto !== undefined) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+}
+
+function pintar() {
+  const mes = mesDe(ver);
+  const gastos = datos.gastos.filter(g => g.fecha.startsWith(mes));
+  const ingreso = datos.ingresos[mes] || 0;
+  const total = gastos.reduce((s, g) => s + g.monto, 0);
+  const titulo = ver.toLocaleDateString("es-CO", { month: "long", year: "numeric" });
+  $("nombreMes").textContent = titulo[0].toUpperCase() + titulo.slice(1);
+  $("queda").textContent = ingreso ? plata(ingreso - total) : "—";
+  $("entro").textContent = plata(ingreso);
+  $("gaste").textContent = plata(total);
+  $("btnIngreso").textContent = ingreso ? "Cambiar lo que entró" : "Anotar lo que me entra";
+  $("saldo").classList.toggle("rojo", ingreso > 0 && total > ingreso);
+
+  const sumas = Object.keys(CAJONES).map(k => [k, gastos.filter(g => g.cajon === k).reduce((s, g) => s + g.monto, 0)]);
+  const max = Math.max(...sumas.map(s => s[1]));
+  const mayores = sumas.filter(s => s[1] === max);
+  const mayor = max > 0 && mayores.length === 1 ? mayores[0][0] : null;
+
+  const aviso = $("aviso");
+  let msg = "";
+  if (dano) msg = "No pude leer lo que tenías guardado. Si tienes una copia, tráela abajo.";
+  else if (ingreso && total > ingreso) msg = "Este mes ya gastaste más de lo que entró.";
+  else if (mayor) msg = "Donde más se te va la plata: " + CAJONES[mayor][0].toLowerCase() + ".";
+  aviso.textContent = msg; aviso.hidden = !msg;
+
+  $("cajones").replaceChildren(...sumas.map(([k, s]) => {
+    const c = el("div", undefined, "cajon" + (k === mayor ? " mayor" : ""));
+    const f = el("div", undefined, "fila");
+    f.append(el("b", CAJONES[k][0]), el("b", plata(s)));
+    const barra = el("div", undefined, "barra"), i = el("i");
+    i.style.width = (total ? s / total * 100 : 0) + "%";
+    barra.append(i);
+    c.append(f, el("p", CAJONES[k][1]), barra);
+    return c;
+  }));
+
+  const orden = [...gastos].sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id.localeCompare(a.id));
+  $("lista").replaceChildren(...(orden.length ? orden.map(g => {
+    const b = el("button", undefined, "gasto");
+    const s = el("span", g.nota || CAJONES[g.cajon][0]);
+    s.append(el("small", g.fecha.slice(8) + "/" + g.fecha.slice(5, 7) + " · " + CAJONES[g.cajon][0]));
+    b.append(s, el("b", plata(g.monto)));
+    b.onclick = () => abrirGasto(g);
+    return b;
+  }) : [el("p", "Todavía no has anotado gastos este mes. Toca el botón de abajo.", "vacio")]));
+}
+
+function marcar(k) {
+  cajon = k;
+  for (const b of $("opciones").children) b.setAttribute("aria-pressed", b.dataset.k === k);
+}
+for (const [k, [n, d]] of Object.entries(CAJONES)) {
+  const b = el("button", n, "op"); b.type = "button"; b.dataset.k = k;
+  b.append(el("small", d)); b.onclick = () => marcar(k);
+  $("opciones").append(b);
+}
+
+const conPuntos = e => { const n = aNumero(e.target.value); e.target.value = n ? n.toLocaleString("es-CO") : ""; };
+$("monto").oninput = $("ingreso").oninput = conPuntos;
+
+function abrirGasto(g) {
+  editando = g || null;
+  $("tGasto").textContent = g ? "Corregir gasto" : "Nuevo gasto";
+  $("monto").value = g ? g.monto.toLocaleString("es-CO") : "";
+  $("nota").value = g ? g.nota : "";
+  marcar(g ? g.cajon : null);
+  $("borrar").hidden = !g;
+  $("eGasto").hidden = true;
+  $("dGasto").showModal();
+  if (!g) $("monto").focus();
+}
+
+$("fGasto").onsubmit = e => {
+  e.preventDefault();
+  const monto = aNumero($("monto").value);
+  if (!monto || !cajon) {
+    $("eGasto").textContent = !monto ? "Escribe cuánto fue." : "Elige un cajón.";
+    $("eGasto").hidden = false; return;
+  }
+  const nota = $("nota").value.trim();
+  if (editando) Object.assign(editando, { monto, cajon, nota });
+  else {
+    // Si está viendo otro mes, el gasto queda en ese mes.
+    const hoy = new Date();
+    const fecha = mesDe(ver) === mesDe(hoy) ? mesDe(hoy) + "-" + String(hoy.getDate()).padStart(2, "0") : mesDe(ver) + "-01";
+    datos.gastos.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), monto, cajon, nota, fecha });
+  }
+  guardar(); $("dGasto").close(); pintar();
+};
+$("borrar").onclick = () => {
+  if (!confirm("¿Borrar este gasto?")) return;
+  datos.gastos = datos.gastos.filter(g => g !== editando);
+  guardar(); $("dGasto").close(); pintar();
+};
+
+$("btnIngreso").onclick = () => {
+  const v = datos.ingresos[mesDe(ver)];
+  $("ingreso").value = v ? v.toLocaleString("es-CO") : "";
+  $("dIngreso").showModal();
+};
+$("fIngreso").onsubmit = e => {
+  e.preventDefault();
+  datos.ingresos[mesDe(ver)] = aNumero($("ingreso").value);
+  guardar(); $("dIngreso").close(); pintar();
+};
+
+document.querySelectorAll("[data-cerrar]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("nuevo").onclick = () => abrirGasto();
+$("antes").onclick = () => { ver.setMonth(ver.getMonth() - 1); pintar(); };
+$("despues").onclick = () => { ver.setMonth(ver.getMonth() + 1); pintar(); };
+
+$("exportar").onclick = async () => {
+  const nombre = "mis-cuentas-copia.json";
+  const archivo = new File([JSON.stringify(datos)], nombre, { type: "application/json" });
+  if (navigator.canShare?.({ files: [archivo] })) {
+    try { await navigator.share({ files: [archivo] }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(archivo); a.download = nombre; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("importar").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  let d = null;
+  try { d = limpiar(JSON.parse(await f.text())); } catch {}
+  if (!d) return alert("Ese archivo no es una copia de Mis cuentas.");
+  if (!confirm("Esto reemplaza lo que tienes anotado aquí. ¿Seguimos?")) return;
+  datos = d; dano = false; guardar(); pintar();
+};
+
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
+navigator.storage?.persist?.();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+pintar();
+</script>
+</body>
+</html>

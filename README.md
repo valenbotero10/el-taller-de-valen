@@ -18,7 +18,7 @@ Yo pruebo, me enredo, lo vuelvo a intentar... y cuando funciona, **lo dejo aquí
 
 | Herramienta | Para qué te sirve | Estado |
 |---|---|---|
-| App de gastos | Saber en qué se te va la plata | 🚧 En construcción |
+| [App de gastos](app-de-gastos/) | Saber en qué se te va la plata | 🚧 En construcción |
 
 Cada herramienta tiene **su propia carpeta**, con instrucciones paso a paso.
 
