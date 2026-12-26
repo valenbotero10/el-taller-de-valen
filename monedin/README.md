@@ -21,8 +21,8 @@ No tienes que buscarla en la App Store ni en Google Play. Abre el enlace y toca 
 
 ### Si tienes iPhone
 1. Abre el enlace de arriba en **Safari**.
-2. Toca el menú de la página (en algunos iPhone se llama **Más**) y luego **Compartir**.
-3. Baja y toca **Agregar a pantalla de inicio**.
+2. Toca los **tres puntitos** y luego **Compartir**. Si no ves los puntitos, empieza por Compartir.
+3. Baja y toca **Agregar a inicio**.
 4. Si ves **Abrir como app web**, déjalo encendido. Toca **Agregar**.
 
 ### Si tienes Android
@@ -73,7 +73,7 @@ La app lleva la cuenta, pero no mueve tu plata: guárdala donde tú prefieras.
 - Quien tenga el enlace puede ver esas cuentas. Mándalo solo a tu grupo.
 
 ## Si algo falla
-- **No encuentro "Agregar a pantalla de inicio":** revisa que estés en Safari (iPhone) o Chrome (Android), y no dentro de Instagram o TikTok.
+- **No encuentro "Agregar a inicio" o "Agregar a pantalla de inicio":** revisa que estés en Safari (iPhone) o Chrome (Android), y no dentro de Instagram o TikTok.
 - **No me guarda los gastos:** revisa que no estés en modo privado o de incógnito.
 - **Abrí la app y está vacía:** entra por el mismo ícono de siempre y mira que estés en el mes correcto.
 
