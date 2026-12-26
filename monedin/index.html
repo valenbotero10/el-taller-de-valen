@@ -26,7 +26,7 @@
 [hidden]{display:none!important}
 html{background:var(--crema)}
 body{font:16px/1.4 Jakarta,system-ui,sans-serif;color:var(--choco);padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 170px);max-width:520px;margin:0 auto}
-h1{font-size:30px;font-weight:800}
+h1{font-size:28px;font-weight:800}
 h1 em,h2 em{font-family:Titulo,serif;font-weight:400;color:var(--terra)}
 h2{font-size:19px;margin:26px 0 10px}
 button,input,select{font:inherit;color:inherit}
@@ -121,12 +121,53 @@ input[type=text],input[type=month],select{width:100%;min-height:50px;background:
 .charla p::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--rosa);border-left:0;border-left-width:0}
 .pasos{padding-left:22px;margin-top:10px}
 .pasos li{margin-bottom:9px}
+.pago{display:flex;align-items:center;background:var(--arenac);border-radius:16px;margin-bottom:8px}
+.pago button{min-height:62px;padding:10px 14px}
+.pago button:first-child{flex:1;min-width:0;text-align:left}
+.pago button:last-child{flex:none;padding-left:4px}
+.pago span{overflow-wrap:anywhere;font-weight:700}
+.pago small{display:block;font-size:13px;font-weight:400}
+.pago i{font-style:normal;font-weight:800;font-size:14px;border-radius:99px;padding:6px 11px;background:var(--crema)}
+.pago.falta i{background:var(--rosa)}
+.pago.listo i{background:var(--choco);color:var(--crema)}
+.apunte{background:var(--arenac);border-radius:16px;padding:13px;margin-top:14px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+a.pastilla{color:inherit;text-decoration:none}
 .enlace{text-decoration:underline;font-weight:700;padding:8px 0;min-height:44px}
 textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff;border:2px solid var(--arena);border-radius:14px;padding:10px 12px}
 .lista-si{padding-left:20px}.lista-si li{margin-bottom:9px}
+.redes{display:inline-flex;gap:8px}
+.redes a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--choco);color:var(--crema);font-weight:700;font-size:15px;text-decoration:none}
+.regalo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-top:4px}
+.regalo b{display:block;font-size:14px;white-space:nowrap}
+.regalo .redes{flex:none;gap:6px}
+.regalo .redes a{padding:0 12px;font-size:13px}
+.credito .redes{display:flex;justify-content:center;margin-top:8px}
+.firma .redes{margin:10px 0}
+.tope{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.tope h1{min-width:0;overflow-wrap:anywhere}
+.ayuda{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--terra);font-weight:700;font-size:15px}
+#guia details{background:var(--arenac);border-radius:16px;margin-top:8px}
+#guia summary{list-style:none;cursor:pointer;font-weight:700;padding:13px 15px;min-height:48px;display:flex;justify-content:space-between;gap:10px}
+#guia summary::-webkit-details-marker{display:none}
+#guia summary::after{content:"+";font-size:22px;line-height:1;color:var(--terra)}
+#guia details[open] summary::after{content:"–"}
+#guia .cuerpo{padding:0 15px 15px;font-size:15px}
+#guia ol{padding-left:20px}#guia li{margin-bottom:7px}
+#guia .ejemplo{background:var(--crema);border-radius:12px;padding:10px 12px;margin-top:8px}
+.persona{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(245,238,227,.25);padding:9px 0;font-size:15px}
+.persona span{min-width:0;overflow-wrap:anywhere;font-weight:700}
+.persona small{display:block;font-weight:400;font-size:13px}
+.persona b{flex:none;text-align:right;font-size:14px;border-radius:99px;padding:5px 11px;background:var(--crema);color:var(--choco)}
+.persona b.da{background:var(--rosa)}
+.gasto .signo{flex:none;width:38px;height:38px;border-radius:12px;background:var(--arenac);display:grid;place-items:center;font-size:19px}
+.gasto.abono .signo{background:var(--rosa)}
+.vermas{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:14px;background:var(--arenac);font-weight:700}
+#masPago{background:var(--crema);color:var(--choco);border:2px solid var(--terra)}
+body.dos #mas,body.dos #masPago{font-size:16px;padding:15px 0;width:min(44vw,220px);transform:none}
+body.dos #mas{left:auto;right:calc(50% + 5px)}
+body.dos #masPago{left:calc(50% + 5px)}
 .firma{text-align:center;margin-top:30px}
 .firma img{width:76px}
-.firma a{color:inherit;font-weight:700}
 </style>
 </head>
 <body>
@@ -152,11 +193,12 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
     <button id="empezar">Empezar sin instalar</button>
     <button class="enlace" id="segura1" style="font-size:15px;padding:6px">¿Es segura? Sí, mira por qué</button>
   </div>
-  <p class="credito">Creada por <b>Valentina Botero</b></p>
+  <p class="credito">Un regalo creado por <b>Valentina Botero</b><br>Sígueme: <b>@valenbotero_oficial</b><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span></p>
 </div>
 
 <main id="p-mes">
-  <h1 id="saludo"></h1>
+  <div class="tope"><h1 id="saludo"></h1><button class="ayuda" data-guia="mes" aria-label="Ayuda: cómo se usa">Ayuda</button></div>
+  <div class="regalo"><span>Un regalo de<b>@valenbotero_oficial</b></span><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span></div>
   <div class="mes">
     <button class="redondo" id="antes" aria-label="Mes anterior">‹</button>
     <b id="nombreMes"></b>
@@ -168,12 +210,18 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
     <div class="dia" id="dia" hidden></div>
     <div class="fila"><span>Entró</span><b id="entro"></b></div>
     <div class="fila"><span>Gastaste</span><b id="gaste"></b></div>
+    <div class="fila" id="filaFalta"><span>De eso, te falta pagar</span><b id="falta"></b></div>
     <div class="fila" id="filaAhorro"><span>Apartaste para tus sueños</span><b id="aparte"></b></div>
     <div class="fila" id="filaReserva"><span>Te falta apartar para tus sueños</span><b id="reserva"></b></div>
     <div class="fila" id="filaLugar"><span>La guardas en</span><b id="lugarMes"></b></div>
     <button id="btnIngreso"></button>
   </section>
   <div class="charla"><img src="monedin.svg" alt="Monedín dice:"><p id="aviso" aria-live="polite"></p></div>
+  <div id="vPagos" hidden>
+    <h2>¿Ya lo <em>pagaste</em>?</h2>
+    <p id="pPagos" style="margin-bottom:10px"></p>
+    <div id="pagos"></div>
+  </div>
   <h2>Tus <em>tres cajones</em></h2>
   <div id="cajones"></div>
   <h2>Tus gastos</h2>
@@ -189,12 +237,12 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
     <input type="file" id="importar" accept=".json,application/json" hidden>
     <button class="pastilla" id="instalar2">Poner Monedín en mi celular</button>
     <button class="pastilla" id="segura2">¿Es segura?</button>
-    <div class="firma"><img src="monedin.svg" alt=""><p><b>Monedín</b> es una aplicación creada por <b>Valentina Botero</b>.</p><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">@valenbotero_oficial</a><p class="chico">© 2026 Valentina Botero. Todos los derechos reservados.</p></div>
+    <div class="firma"><img src="monedin.svg" alt=""><p><b>Monedín</b> es una aplicación creada por <b>Valentina Botero</b>.</p><p>¿Te sirvió? Sígueme: <b>@valenbotero_oficial</b></p><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span><p class="chico">© 2026 Valentina Botero. Todos los derechos reservados.</p></div>
   </div>
 </main>
 
 <main id="p-metas" hidden>
-  <h1>Mis <em>sueños 2027</em></h1>
+  <div class="tope"><h1>Mis <em>sueños 2027</em></h1><button class="ayuda" data-guia="metas" aria-label="Ayuda: cómo se usa">Ayuda</button></div>
   <div class="charla"><img src="monedin.svg" alt="Monedín dice:"><p id="dMetas" aria-live="polite"></p></div>
   <div class="saldo" id="resumenMetas" style="margin-bottom:16px">Llevas ahorrado<strong id="totalMetas"></strong><div class="fila"><span>Para cumplir tus fechas, aparta al mes</span><b id="alMes"></b></div></div>
   <div class="tablero" id="tablero"></div>
@@ -207,24 +255,31 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
 
 <main id="p-grupos" hidden>
   <div id="vGrupos">
-    <h1>Gastos <em>compartidos</em></h1>
+    <div class="tope"><h1>Gastos <em>compartidos</em></h1><button class="ayuda" data-guia="grupos" aria-label="Ayuda: cómo se usa">Ayuda</button></div>
     <div class="charla"><img src="monedin.svg" alt="Monedín dice:"><p id="dGrupos" aria-live="polite"></p></div>
     <div id="grupos"></div>
     <button class="pastilla" id="traer">Traer cuentas que me enviaron</button>
   </div>
   <div id="vGrupo" hidden>
     <div class="mes"><button class="redondo" id="volver" aria-label="Volver a los grupos">‹</button><b id="nombreGrupo" style="font-size:20px"></b><button class="chico" id="editarGrupo" style="text-decoration:underline;min-height:44px">Editar</button></div>
+    <section class="saldo">
+      Han gastado en total
+      <strong id="totalGrupo"></strong>
+      <div id="personas"></div>
+    </section>
     <h2>Quién le debe a <em>quién</em></h2>
     <div id="deudas"></div>
+    <h2>Todos los <em>movimientos</em></h2>
+    <div id="listaGrupo"></div>
+    <h2>Cuéntales a los <em>demás</em></h2>
     <button class="pastilla" id="resumen">Enviar a las otras personas</button>
     <p class="chico" style="margin-top:8px">Les llega el resumen y un enlace para tener estas cuentas en su Monedín. Quien tenga ese enlace puede verlas, así que mándalo solo a tu grupo. Si alguien anota algo nuevo, que lo vuelva a enviar.</p>
-    <h2>Lo que han pagado</h2>
-    <div id="listaGrupo"></div>
     <p class="chico" style="margin-top:14px">Estas cuentas no se suman a tu mes. Si quieres contar tu parte, anótala también en "Mi mes".</p>
   </div>
 </main>
 
 <button class="mas" id="mas"></button>
+<button class="mas" id="masPago" hidden>+ Nuevo pago</button>
 <nav>
   <button data-p="mes">Mi mes</button>
   <button data-p="metas">Mis sueños</button>
@@ -278,10 +333,34 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
     <label class="t" for="nota">¿Qué fue? (si quieres)</label>
     <input type="text" id="nota" maxlength="60" autocomplete="off">
     <label class="check" id="lRepite"><input type="checkbox" id="repite"> Que aparezca solo cada mes</label>
+    <div id="vPagado"><span class="t">¿Ya lo pagaste?</span><div class="chips"><button type="button" class="chip" id="pagSi">Pagado</button><button type="button" class="chip" id="pagNo">Pendiente</button></div></div>
+    <label class="t" for="apunte">Notas importantes (si quieres)</label>
+    <textarea id="apunte" maxlength="300" placeholder="Número de referencia, qué día vence, a quién se le paga" style="min-height:84px"></textarea>
+    <label class="t" for="gEnlace">Enlace para pagar (si quieres)</label>
+    <input type="text" id="gEnlace" maxlength="500" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="www.tubanco.com">
+    <p class="chico" style="margin-top:6px">De tus tarjetas, anota solo los últimos 4 números. Nunca claves ni el código de atrás.</p>
     <p class="error" id="eGasto" hidden></p>
     <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
     <button type="button" class="borrar" id="borrar">Borrar este gasto</button>
   </form>
+</dialog>
+
+<dialog id="dPago">
+  <div>
+    <h3 id="tPago"></h3>
+    <p id="pPago"></p>
+    <div id="vEstado" style="margin-top:14px">
+      <button type="button" class="op" id="estSi">Pagado</button>
+      <button type="button" class="op" id="estNo">Pendiente</button>
+    </div>
+    <div id="vApunte" hidden>
+      <div class="apunte" id="verApunte"></div>
+      <button type="button" class="pastilla" id="copiarApunte">Copiar notas</button>
+      <a class="pastilla" id="abrirEnlace" target="_blank" rel="noopener noreferrer">Ir a pagar</a>
+    </div>
+    <button type="button" class="pastilla" id="editarGasto"></button>
+    <div class="acciones"><button type="button" data-cerrar>Cerrar</button></div>
+  </div>
 </dialog>
 
 <dialog id="dIngreso">
@@ -363,6 +442,14 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
   </form>
 </dialog>
 
+<dialog id="dGuia">
+  <img src="monedin.svg" alt="" width="70" height="68" style="display:block;margin-bottom:8px">
+  <h3>Te enseño a usarme</h3>
+  <p>Toca lo que quieras aprender. Son pasos cortos.</p>
+  <div id="guia" style="margin-top:12px"></div>
+  <div class="acciones"><button class="ok" data-cerrar>Entendido</button></div>
+</dialog>
+
 <dialog id="dSegura">
   <h3>Puedes confiar en Monedín</h3>
   <ul class="lista-si">
@@ -400,6 +487,23 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
   <ol class="pasos" id="iPasos"></ol>
   <button class="pastilla" id="iCopiar">Copiar el enlace</button>
   <div class="acciones"><button class="ok" data-cerrar>Entendido</button></div>
+</dialog>
+
+<dialog id="dAbonar">
+  <form id="fAbonar" novalidate>
+    <h3 id="tAbonar"></h3>
+    <p>Para cuando alguien le devuelve plata a otra persona, completa o una parte.</p>
+    <span class="t">¿Quién pagó?</span>
+    <div class="chips" id="aDe"></div>
+    <span class="t">¿A quién le pagó?</span>
+    <div class="chips" id="aPara"></div>
+    <label class="t" for="aMonto">¿Cuánto le pagó?</label>
+    <input type="text" id="aMonto" class="plata" autocomplete="off" placeholder="0">
+    <p class="chico" id="aDebe" style="margin-top:6px"></p>
+    <p class="error" id="eAbonar" hidden></p>
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar pago</button></div>
+    <button type="button" class="borrar" id="borrarAbonar">Borrar este pago</button>
+  </form>
 </dialog>
 
 <dialog id="dMensaje">

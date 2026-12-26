@@ -2,7 +2,7 @@
 
 # Monedín 🪙
 
-**Una aplicación creada por Valentina Botero** · Instagram: [@valenbotero_oficial](https://www.instagram.com/valenbotero_oficial/)
+**Una aplicación creada por Valentina Botero** · Sígueme: [Instagram](https://www.instagram.com/valenbotero_oficial/) · [TikTok](https://www.tiktok.com/@valenbotero_oficial)
 
 Monedín es tu amigo para cuidar la plata. Te habla, te anima y nunca te regaña. Tu plata no desaparece: se va de a poquitos, y él te ayuda a ver en qué se te va, a ahorrar para lo que sueñas y a llevar las cuentas con otras personas.
 
@@ -32,6 +32,8 @@ No tienes que buscarla en la App Store ni en Google Play. Abre el enlace y toca 
 
 ## Cómo usarla
 
+Dentro de la app también está la guía: toca **Ayuda**, arriba
+
 La primera vez te saluda, te pregunta cómo vas, cuánta plata te entra al mes y qué pagas siempre. Con eso ya ves cuánto te queda.
 
 ### Mi mes
@@ -42,6 +44,10 @@ La primera vez te saluda, te pregunta cómo vas, cuánta plata te entra al mes y
 2. Si marcas **Que aparezca solo cada mes**, no lo tienes que volver a escribir.
 3. Mira arriba cuánto te queda y cuánto puedes gastar al día. Si tienes sueños anotados, la app primero cuida lo que te falta apartar este mes. El cajón resaltado es el que más se está llevando.
 4. ¿Te equivocaste? Toca el gasto en la lista para corregirlo o borrarlo.
+
+**¿Ya lo pagaste?** Tus gastos fijos y los que se repiten salen en una lista, y cada mes empiezan como pendientes. Cuando pagues uno, toca **Pendiente** y cambia a **Pagado**. Si algo quedó sin pagar de un mes anterior, te lo recuerda.
+
+**Notas importantes:** a cada gasto le puedes guardar un dato, como la referencia de pago, y el enlace para pagarlo. Quedan guardados para los meses siguientes. De tus tarjetas, anota solo los últimos 4 números.
 
 ### Mis sueños
 1. Toca **+ Nuevo sueño**. Escribe qué quieres, cuánto cuesta y para qué mes. Ponle una foto.
@@ -54,8 +60,9 @@ La app lleva la cuenta, pero no mueve tu plata: guárdala donde tú prefieras.
 
 ### Compartidos
 1. Toca **+ Nuevo grupo** y escribe quiénes comparten los gastos.
-2. Anota qué pagaron, quién lo pagó y entre quiénes se divide.
-3. La app te dice quién le debe a quién. Cuando se paguen, toca **Ya se pagó**.
+2. Toca **+ Nuevo gasto** y anota qué pagaron, quién lo pagó y entre quiénes se divide.
+3. La app te muestra el total, cuánto puso cada persona y quién le debe a quién.
+4. Cuando alguien devuelva la plata, toca **Ya se pagó**. Si pagó solo una parte, toca **+ Nuevo pago**.
 
 **Para enviarlo a los demás:** toca **Enviar a las otras personas** y elige WhatsApp. Les llega el resumen y un enlace.
 - Si tocan el enlace, ven las cuentas y las pueden agregar a su Monedín.
