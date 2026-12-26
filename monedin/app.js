@@ -857,18 +857,33 @@ for (const b of document.querySelectorAll("[data-guia]")) b.onclick = () => {
 /* ---------- Instalar en el celular ---------- */
 const instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+// Dibujos de los botones que la persona tiene que buscar.
+const BOTONES = {
+  mas: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  puntos: '<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',
+  compartir: '<path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.5 12 3l3.5 3.5"/>',
+  sumar: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
+  listo: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  copiar: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V4H4v12h4"/>',
+  brujula: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  pegar: '<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M7 12h6"/>'
+};
 let invitacion = null; // Android deja instalar con un toque; iPhone pide hacerlo a mano.
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); invitacion = e; });
 addEventListener("appinstalled", () => { invitacion = null; mensaje("¡Listo! Busca a Monedín en la pantalla de tu celular y entra siempre por ahí."); });
 function instalar() {
   if (invitacion) { invitacion.prompt(); invitacion = null; return; }
-  const ua = navigator.userAgent, iphone = esIphone;
-  const enRed = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance/i.test(ua);
-  const [t, pasos] = enRed ? ["Estás dentro de una red social y desde aquí no se puede instalar. Primero sal al navegador:", ["Copia el enlace con el botón de abajo.", "Abre " + (iphone ? "Safari" : "Chrome") + ".", "Pega el enlace arriba y entra."]]
-    : iphone ? ["En iPhone se hace una sola vez, desde Safari:", ["Toca el menú de la página (en algunos iPhone se llama Más) y luego Compartir.", "Baja y toca Agregar a pantalla de inicio.", "Toca Agregar. ¡Listo! Entra siempre por el ícono de Monedín."]]
-    : /Android/.test(ua) ? ["En Android se hace una sola vez, desde Chrome:", ["Toca los tres puntos de arriba.", "Toca Agregar a pantalla de inicio o Instalar app.", "Toca Instalar. ¡Listo! Entra siempre por el ícono de Monedín."]]
-    : ["Monedín está pensada para el celular:", ["Copia el enlace con el botón de abajo.", "Mándatelo y ábrelo en tu celular."]];
-  $("iTexto").textContent = t; $("iPasos").replaceChildren(...pasos.map(x => h("li", {}, x)));
+  const ua = navigator.userAgent, nav = esIphone ? "Safari" : "Chrome";
+  const enRed = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance/i.test(ua), otro = esIphone && /CriOS|FxiOS|EdgiOS|OPiOS|GSA|DuckDuckGo/.test(ua);
+  const salir = [["copiar", "Toca *Copiar el enlace*, aquí abajo."], ["brujula", "Abre *" + nav + "*."], ["pegar", "Pega el enlace arriba y entra."]];
+  const [t, pasos] = enRed ? ["Desde Instagram o TikTok no se puede instalar. Primero ábrela en " + nav + ":", salir]
+    : otro ? ["En iPhone es más fácil con Safari, el de la brújula azul:", salir]
+    : esIphone ? ["Son 4 toques. Cierra este mensaje y busca estos botones en tu pantalla:", [["mas", "Toca los *tres puntitos*."], ["compartir", "Toca *Compartir*."], ["sumar", "Baja y toca *Agregar a inicio*."], ["listo", "Toca *Agregar*. ¡Listo!"]]]
+    : /Android/.test(ua) ? ["Son 3 toques. Cierra este mensaje y busca estos botones en tu pantalla:", [["puntos", "Toca los *tres puntitos*, arriba."], ["sumar", "Toca *Agregar a pantalla de inicio*."], ["listo", "Toca *Instalar*. ¡Listo!"]]]
+    : ["Monedín está pensada para el celular:", [["copiar", "Toca *Copiar el enlace*, aquí abajo."], ["pegar", "Mándatelo y ábrelo en tu celular."]]];
+  $("iTexto").textContent = t; $("iAyuda").hidden = !(esIphone && !enRed && !otro);
+  $("iCopiar").hidden = pasos[0][0] !== "copiar";
+  $("iPasos").replaceChildren(...pasos.map(([d, x], n) => { const li = h("li"), t = h("span", {}, h("b", {}, n + 1 + ". "), ...x.split("*").map((y, i) => i % 2 ? h("b", {}, y) : y)); li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + BOTONES[d] + "</svg>"; li.append(t); return li; }));
   $("dInstalar").showModal();
 }
 $("deCero").onclick = () => mensaje("¿Borrar todo? Se van tus gastos, tus sueños y tus grupos de este celular, y no se pueden recuperar. Si quieres conservarlos, cancela y toca primero Guardar copia.", "Sí, borrar todo", () => { localStorage.removeItem(LLAVE); location.reload(); });

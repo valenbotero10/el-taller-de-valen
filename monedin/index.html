@@ -183,6 +183,7 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
 #guia summary::after{content:"+";font-size:22px;line-height:1;color:var(--terra)}
 #guia details[open] summary::after{content:"–"}
 #guia .cuerpo{padding:0 14px 14px;font-size:14px}
+.conDibujo{list-style:none;padding:0}.conDibujo li{display:flex;gap:14px;align-items:center;margin-bottom:12px}.conDibujo svg{flex:none;width:46px;height:46px;padding:11px;border-radius:13px;background:#F0CFC8;fill:none;stroke:#2B1A14;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.conDibujo span{min-width:0}
 #guia ol{padding-left:20px}#guia li{margin-bottom:7px}
 #guia .ejemplo{background:var(--crema);border-radius:12px;padding:10px 12px;margin-top:8px}
 .persona{border-top:1px solid rgba(245,238,227,.2);padding:8px 0;font-size:14px}
@@ -534,7 +535,8 @@ body.dos #masPago{left:calc(50% + 5px)}
 <dialog id="dInstalar">
   <h3>Pon a Monedín en tu celular</h3>
   <p id="iTexto"></p>
-  <ol class="pasos" id="iPasos"></ol>
+  <ol class="pasos conDibujo" id="iPasos"></ol>
+  <p class="chico" id="iAyuda" hidden><b>¿No ves los tres puntitos?</b> Empieza por Compartir.</p>
   <button class="pastilla" id="iCopiar">Copiar el enlace</button>
   <div class="acciones"><button class="ok" data-cerrar>Entendido</button></div>
 </dialog>
