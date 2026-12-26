@@ -88,6 +88,7 @@ También te sirven las guías de [Apple](https://support.apple.com/guide/iphone/
 ## Cuida tus datos
 - Lo que anotas se guarda **solo en tu celular**. Yo no lo veo. Sale solo si tú lo envías.
 - Si borras la app o los datos del navegador, se pierde.
+- **Si quieres empezar de cero:** al final de "Mi mes", toca **Borrar todo y empezar de cero**.
 - **Si cambias de celular:** toca **Guardar copia** y mándate ese archivo. En el celular nuevo, pon la app y toca **Traer una copia**.
 - No escribas claves, números de cuenta ni de tarjeta. Con el nombre del banco basta.
 

@@ -793,7 +793,8 @@ const GUIA = [
   ["metas", "Crear un sueño y ahorrar", ["En *Mis sueños*, toca *+ Nuevo sueño*.", "Escribe qué quieres, cuánto cuesta y para qué mes. Ponle una foto.", "Cuando ahorres, toca tu sueño, escribe cuánto y toca *Apartar*."], "La foto se va llenando de color. Yo no guardo tu plata: guárdala en tu banco o donde prefieras.", ["Crear mi primer sueño", () => { ir("metas"); abrirMeta(); }]],
   ["grupos", "Dividir gastos con otras personas", ["En *Compartidos*, toca *+ Nuevo grupo* y escribe los nombres.", "Toca *+ Nuevo gasto*: qué pagaron, cuánto y quién lo pagó.", "Arriba sale el total y quién le debe a quién.", "Cuando alguien le devuelva plata a otra persona, toca *Ya se pagó*. Si fue solo una parte, toca *+ Nuevo pago*."], "", ["Crear un grupo", () => { ir("grupos"); abrirGrupo(); }]],
   ["grupos", "Enviarles las cuentas a los demás", ["Entra al grupo y toca *Enviar a las otras personas*.", "Escoge WhatsApp y el chat.", "Ellos tocan el enlace y agregan las cuentas a su Monedín."], "No se actualiza solo: si alguien anota algo nuevo, lo vuelve a enviar."],
-  ["mes", "Cambiar de celular sin perder nada", ["Al final de *Mi mes*, toca *Guardar copia* y mándate ese archivo.", "En el celular nuevo, abre Monedín y toca *Traer una copia*."], ""]
+  ["mes", "Cambiar de celular sin perder nada", ["Al final de *Mi mes*, toca *Guardar copia* y mándate ese archivo.", "En el celular nuevo, abre Monedín y toca *Traer una copia*."], ""],
+  ["mes", "Borrar todo y empezar de cero", ["Baja hasta el final de *Mi mes*.", "Toca *Borrar todo y empezar de cero* y confirma."], "Se borra solo lo de tu celular. Las personas con las que compartes un grupo conservan su copia."]
 ];
 for (const [, titulo, pasos, ejemplo, boton] of GUIA) $("guia").append(h("details", { name: "guia" }, h("summary", {}, titulo), h("div", { className: "cuerpo" },
   h("ol", {}, ...pasos.map(p => h("li", {}, ...p.split("*").map((t, i) => i % 2 ? h("b", {}, t) : t)))),
@@ -825,6 +826,7 @@ function instalar() {
   $("iTexto").textContent = t; $("iPasos").replaceChildren(...pasos.map(x => h("li", {}, x)));
   $("dInstalar").showModal();
 }
+$("deCero").onclick = () => mensaje("¿Borrar todo? Se van tus gastos, tus sueños y tus grupos de este celular, y no se pueden recuperar. Si quieres conservarlos, cancela y toca primero Guardar copia.", "Sí, borrar todo", () => { localStorage.removeItem(LLAVE); location.reload(); });
 $("instalar1").onclick = $("instalar2").onclick = instalar;
 $("segura1").onclick = $("segura2").onclick = () => $("dSegura").showModal();
 $("iCopiar").onclick = async () => { try { await navigator.clipboard.writeText(CASA); $("iCopiar").textContent = "¡Enlace copiado!"; } catch { mensaje("No pude copiarlo. Copia la dirección de arriba, en el navegador."); } };
