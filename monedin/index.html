@@ -21,71 +21,101 @@
 <style>
 @font-face{font-family:Jakarta;src:url(fonts/jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Titulo;src:url(fonts/serif.woff2) format("woff2");font-style:italic;font-display:swap}
-:root{color-scheme:light;--choco:#2B1A14;--crema:#F5EEE3;--terra:#C2603E;--arenac:#E6D3BA;--arena:#C9A98B;--rosa:#F0CFC8;--rojo:#9c3d1f}
+:root{color-scheme:light;--choco:#2B1A14;--crema:#F5EEE3;--terra:#C2603E;--arenac:#E6D3BA;--arena:#C9A98B;--rosa:#F0CFC8;--rojo:#9c3d1f;--clara:#FDFAF5;--oro:#F2B84B}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{background:var(--crema)}
-body{font:16px/1.4 Jakarta,system-ui,sans-serif;color:var(--choco);padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 170px);max-width:520px;margin:0 auto}
-h1{font-size:28px;font-weight:800}
+body{font:15px/1.4 Jakarta,system-ui,sans-serif;color:var(--choco);padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 150px);max-width:500px;margin:0 auto}
+body::after{content:"";position:fixed;inset:auto 0 0;height:calc(env(safe-area-inset-bottom) + 138px);background:linear-gradient(transparent,var(--crema) 45%);pointer-events:none;z-index:1}
+h1{font-size:23px;font-weight:800;line-height:1.2}
 h1 em,h2 em{font-family:Titulo,serif;font-weight:400;color:var(--terra)}
-h2{font-size:19px;margin:26px 0 10px}
+h2{font-size:16px;margin:26px 0 8px}
+h2 em{font-size:19px}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cab small{font-size:13px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .intro{margin:6px 0 16px}
-.mes{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
-.redondo{width:44px;height:44px;border-radius:50%;background:var(--arenac);font-size:20px}
-.saldo{background:var(--choco);color:var(--crema);border-radius:24px;padding:20px}
-.saldo strong{display:block;font-size:42px;line-height:1.15;font-weight:800;margin:2px 0 8px;overflow-wrap:anywhere}
+.mes{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px;font-size:14px}
+.redondo{width:44px;height:44px;border-radius:50%;font-size:22px;color:var(--rojo)}
+.saldo{background:var(--choco);color:var(--crema);border-radius:20px;padding:16px 18px;font-size:13px}
+.saldo strong{display:block;font-size:32px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
 .saldo.rojo strong{color:var(--rosa)}
-.dia{background:var(--terra);color:#fff;border-radius:14px;padding:10px 12px;font-weight:700;margin-bottom:12px}
+.dia{font-size:14px;font-weight:700;margin-top:10px}
 .fila{display:flex;justify-content:space-between;gap:10px}
-.saldo .fila{font-size:15px;padding:2px 0}
-.saldo button{margin-top:10px;text-decoration:underline;padding:8px 0;font-weight:700}
-.cajon{background:var(--arenac);border-radius:18px;padding:14px;margin-bottom:10px}
-.cajon.mayor{background:var(--rosa);outline:3px solid var(--terra)}
-.cajon p,.chico{font-size:14px}
-.barra{height:8px;border-radius:9px;background:var(--crema);margin-top:10px;overflow:hidden}
-.barra i{display:block;height:100%;background:var(--terra)}
-.gasto{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 2px;border-bottom:1px solid var(--arena)}
+.saldo .fila{font-size:13px;padding:3px 0}
+.saldo button{text-decoration:underline;padding:11px 0;font-weight:700;font-size:13px}
+.saldo button.primero{background:var(--terra);color:#fff;text-decoration:none;border-radius:99px;padding:12px 20px;font-size:15px;margin-top:10px}
+.saldo summary{cursor:pointer;font-weight:700;padding:11px 0;list-style:none}
+.saldo summary::-webkit-details-marker,.ajustes summary::-webkit-details-marker{display:none}
+.saldo summary::after{content:" ▾"}.saldo details[open] summary::after{content:" ▴"}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 16px;margin:4px 0 -8px}
+.pie details[open]{flex-basis:100%}
+.usado{height:12px;border-radius:99px;background:rgba(245,238,227,.2);overflow:hidden;display:flex;margin-top:10px}
+.usado i{display:block;height:100%;background:var(--terra);transition:width .5s}
+.usado i+i{background:var(--oro)}
+.leyenda{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:7px;font-size:12.5px}
+.leyenda span::before,.punto::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--terra));margin-right:6px}
+.cajon,.caja{background:var(--clara);border:1px solid var(--arenac);border-radius:16px;padding:4px 14px}
+.cajon{padding:11px 14px;margin-bottom:8px;font-size:14px}
+.renglon{padding:10px 0;font-size:14px}
+.renglon+.renglon{border-top:1px solid var(--arenac)}
+.renglon small{font-size:12.5px;font-weight:400}
+.cajon p,.chico{font-size:13px}
+.barra{height:8px;border-radius:9px;background:var(--arenac);margin-top:7px;overflow:hidden}
+.barra i{display:block;height:100%;border-radius:9px;background:var(--c,var(--terra));transition:width .5s}
+.gasto{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 0;min-height:50px;font-size:14px}
+.gasto+.gasto{border-top:1px solid var(--arenac)}
 .gasto span{flex:1;min-width:0;overflow-wrap:anywhere}
-.gasto small{display:block;font-size:13px}
-.vacio{background:var(--arenac);border-radius:18px;padding:16px}
-.mas{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--terra);color:#fff;font-weight:800;font-size:18px;border-radius:99px;padding:15px 28px;white-space:nowrap;box-shadow:0 8px 22px rgba(43,26,20,.3);z-index:2}
-nav{position:fixed;inset:auto 0 0;background:var(--choco);display:flex;justify-content:center;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);z-index:2}
-nav button{flex:1;max-width:170px;color:var(--crema);min-height:52px;border-radius:14px;font-size:14px;font-weight:700}
-nav button[aria-current=page]{background:var(--terra);color:#fff}
-.pastilla{display:inline-block;background:var(--arenac);border-radius:99px;padding:11px 16px;margin:8px 6px 0 0;cursor:pointer;font-weight:700;font-size:15px}
+.gasto small{display:block;font-size:12.5px}
+.vacio{padding:12px 0;font-size:14px}
+#tablero>.vacio,#grupos>.vacio,#deudas>.vacio{background:var(--clara);border:1px solid var(--arenac);border-radius:16px;padding:14px}
+.mas{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 72px);background:var(--terra);color:#fff;font-weight:800;font-size:15px;border-radius:99px;padding:0 22px;min-height:46px;white-space:nowrap;box-shadow:0 4px 12px rgba(43,26,20,.2);z-index:2}
+nav{position:fixed;inset:auto 0 0;background:var(--clara);border-top:1px solid var(--arenac);display:flex;justify-content:center;padding:4px 8px calc(env(safe-area-inset-bottom) + 4px);z-index:2}
+nav button{flex:1;max-width:150px;min-height:52px;font-size:12.5px;font-weight:600}
+nav svg{display:block;width:22px;height:22px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--rojo);font-weight:800}
+nav button[aria-current=page] svg{fill:var(--rosa)}
+.pastilla{display:inline-block;background:var(--arenac);border-radius:99px;padding:11px 15px;margin:8px 6px 0 0;cursor:pointer;font-weight:700;font-size:14px;line-height:22px}
 .pastilla.fuerte{background:var(--choco);color:var(--crema)}
-.ajustes{margin-top:34px;font-size:15px}
+.ajustes{margin-top:28px;font-size:14px}
+.ajustes details{background:var(--clara);border:1px solid var(--arenac);border-radius:16px;padding:0 14px}
+.ajustes details[open]{padding-bottom:16px}
+.ajustes summary{list-style:none;cursor:pointer;font-weight:700;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ajustes summary small{display:block;font-weight:400;font-size:12.5px}
+.ajustes summary::after{content:"▾"}.ajustes details[open] summary::after{content:"▴"}
 .tablero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.meta{background:var(--arenac);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.meta{background:var(--clara);border:1px solid var(--arenac);border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
 .meta.lista{outline:3px solid var(--terra)}
-.foto{position:relative;aspect-ratio:1;width:100%;overflow:hidden;background:var(--crema)}
-.foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font-size:72px;background:var(--rosa)}
+.foto{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;background:var(--crema)}
+.foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font-size:52px;background:var(--rosa)}
 .foto .gris{filter:grayscale(1);opacity:.4}
-.foto b{inset:auto auto 8px 8px;width:auto;height:auto;background:var(--choco);color:var(--crema);border-radius:99px;padding:3px 10px;font-size:14px}
-.meta div.txt{padding:11px 12px 13px;font-size:14px;overflow-wrap:anywhere}
-.meta div.txt b{display:block;font-size:16px}
-.tarjeta{display:block;width:100%;text-align:left;background:var(--arenac);border-radius:18px;padding:15px;margin-bottom:10px;overflow-wrap:anywhere}
-.tarjeta b{display:block;font-size:17px}
-.deuda{background:var(--choco);color:var(--crema);border-radius:18px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere}
-.deuda button{background:var(--terra);color:#fff;border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px;margin-top:9px}
-dialog{border:0;border-radius:24px;background:var(--crema);color:var(--choco);padding:20px;width:min(94vw,460px);max-height:92dvh;overflow:auto;margin:auto}
+.foto b{inset:auto auto 6px 6px;width:auto;height:auto;background:var(--choco);color:var(--crema);border-radius:99px;padding:2px 8px;font-size:12.5px}
+.meta div.txt{padding:9px 11px 12px;font-size:12.5px;overflow-wrap:anywhere}
+.meta div.txt b{display:block;font-size:14px}
+.meta .barra{margin:6px 0 7px}
+.tarjeta{display:block;width:100%;text-align:left;background:var(--clara);border:1px solid var(--arenac);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:13px;overflow-wrap:anywhere}
+.tarjeta b{display:block;font-size:15px}
+.deuda{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}
+.deuda+.deuda{border-top:1px solid var(--arenac)}
+.deuda b{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.deuda button{flex:none;color:var(--rojo);border:1.5px solid var(--terra);border-radius:99px;padding:0 13px;min-height:44px;font-weight:700;font-size:13px}
+dialog{border:0;border-radius:20px;background:var(--crema);color:var(--choco);padding:20px;width:min(94vw,460px);max-height:92dvh;overflow:auto;margin:auto}
 dialog::backdrop{background:rgba(43,26,20,.6)}
-dialog h3{font-size:21px;line-height:1.25;margin-bottom:8px}
-label.t,.t{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
-input[type=text],input[type=month],select{width:100%;min-height:50px;background:#fff;border:2px solid var(--arena);border-radius:14px;padding:10px 12px;font-size:18px;appearance:none}
-.op{display:block;width:100%;text-align:left;background:var(--arenac);border:2px solid transparent;border-radius:14px;padding:11px 12px;margin-bottom:7px;font-weight:700}
-.op small{display:block;font-weight:400;font-size:13px}
+dialog h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+label.t,.t{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=month],select{width:100%;min-height:46px;background:#fff;border:1.5px solid var(--arena);border-radius:12px;padding:8px 12px;font-size:16px;appearance:none}
+.op{display:block;width:100%;text-align:left;background:var(--clara);border:1.5px solid var(--arenac);border-radius:12px;padding:8px 12px;margin-bottom:6px;font-weight:700;font-size:14px}
+.op small{display:block;font-weight:400;font-size:12.5px}
 .op[aria-pressed=true],.chip[aria-pressed=true]{background:var(--rosa);border-color:var(--terra)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{background:var(--arenac);border:2px solid transparent;border-radius:99px;padding:9px 14px;min-height:44px;font-weight:700}
+.chip{background:var(--clara);border:1.5px solid var(--arenac);border-radius:99px;padding:7px 13px;min-height:44px;font-weight:700;font-size:14px}
 .chip.dibujo{font-size:24px;padding:4px 10px}
 .check{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700;min-height:44px}
 .check input{width:24px;height:24px;accent-color:var(--terra);flex:none}
 .acciones{display:flex;gap:8px;margin-top:18px}
-.acciones button{flex:1;border-radius:99px;padding:13px;font-weight:800;background:var(--arenac)}
+.acciones button{flex:1;border-radius:99px;padding:11px;min-height:46px;font-weight:700;font-size:15px;background:var(--arenac)}
 .acciones .ok{background:var(--choco);color:var(--crema)}
 .borrar{display:block;margin:12px auto 0;padding:8px;color:var(--rojo);font-weight:700;text-decoration:underline}
 .error{color:var(--rojo);font-size:15px;margin-top:10px;font-weight:700}
@@ -103,71 +133,74 @@ input[type=text],input[type=month],select{width:100%;min-height:50px;background:
 @keyframes pestanear{0%,92%,100%{transform:none}96%{transform:scaleY(.1)}}
 @keyframes llover{to{transform:translateY(115vh) rotate(300deg)}}
 @keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-#marca{font-size:52px;font-weight:800;line-height:1.1;margin-top:34px;animation:subir .45s .7s both}
+#marca{font-size:44px;font-weight:800;line-height:1.1;margin-top:34px;animation:subir .45s .7s both}
 .lemas{font-size:20px;font-weight:700;margin-top:6px;overflow-wrap:anywhere;max-width:100%}
 .lemas span{display:block;animation:subir .45s 1s both}
 .lemas span:nth-child(2){animation-delay:1.35s;font-family:Titulo,serif;font-style:italic;font-weight:400;font-size:29px;color:var(--terra)}
 .botones{display:grid;gap:4px;margin-top:20px;animation:subir .45s 1.7s both}
-.botones button{border-radius:99px;padding:14px 30px;font-weight:800;font-size:17px}
-.botones .principal{background:var(--terra);color:#fff;font-size:18px}
+.botones button{border-radius:99px;padding:12px 26px;font-weight:700;font-size:16px}
+.botones .principal{background:var(--terra);color:#fff;font-size:16px}
 .credito{font-size:14px;margin-top:auto;padding-top:14px;animation:subir .45s 1.7s both}
 #inicio.corto :is(#mono,#marca,.lemas span,.credito){animation-duration:.45s;animation-delay:0s}
 #inicio.corto u{display:none}
 @media(max-height:700px){#mono{width:180px;height:180px}#inicio{padding-top:44px;background:radial-gradient(circle at 50% 130px,var(--rosa) 0 112px,transparent 113px),var(--crema)}#marca{margin-top:16px;font-size:44px}}
 @media(prefers-reduced-motion:reduce){#inicio *{animation:none!important}#inicio u{display:none}}
-.charla{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
-.charla img{width:64px;height:62px;flex:none}
-.charla p{position:relative;flex:1;min-width:0;background:var(--rosa);border-radius:18px;padding:13px 15px;font-size:15px;overflow-wrap:anywhere}
-.charla p::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--rosa);border-left:0;border-left-width:0}
+.charla{display:flex;align-items:center;gap:10px;margin:12px 0}
+.charla img{width:44px;height:43px;flex:none}
+.charla p{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
 .pasos{padding-left:22px;margin-top:10px}
 .pasos li{margin-bottom:9px}
-.pago{display:flex;align-items:center;background:var(--arenac);border-radius:16px;margin-bottom:8px}
-.pago button{min-height:62px;padding:10px 14px}
+.pago{display:flex;align-items:center}
+.pago+.pago{border-top:1px solid var(--arenac)}
+.pago button{min-height:50px;padding:7px 0;font-size:14px}
 .pago button:first-child{flex:1;min-width:0;text-align:left}
-.pago button:last-child{flex:none;padding-left:4px}
-.pago span{overflow-wrap:anywhere;font-weight:700}
-.pago small{display:block;font-size:13px;font-weight:400}
-.pago i{font-style:normal;font-weight:800;font-size:14px;border-radius:99px;padding:6px 11px;background:var(--crema)}
+.pago button:last-child{flex:none;padding-left:10px}
+.pago span{overflow-wrap:anywhere;font-weight:600}
+.pago small{display:block;font-size:12.5px;font-weight:400}
+.pago i{font-style:normal;font-weight:700;font-size:12.5px;border-radius:99px;padding:5px 10px}
 .pago.falta i{background:var(--rosa)}
-.pago.listo i{background:var(--choco);color:var(--crema)}
-.apunte{background:var(--arenac);border-radius:16px;padding:13px;margin-top:14px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.pago.listo i{background:var(--arenac)}
+#vNotas summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 0;color:var(--rojo)}
+.apunte{background:var(--clara);border:1px solid var(--arenac);border-radius:14px;padding:12px;margin-top:12px;font-size:14px;white-space:pre-line;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 a.pastilla{color:inherit;text-decoration:none}
 .enlace{text-decoration:underline;font-weight:700;padding:8px 0;min-height:44px}
 textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff;border:2px solid var(--arena);border-radius:14px;padding:10px 12px}
 .lista-si{padding-left:20px}.lista-si li{margin-bottom:9px}
 .redes{display:inline-flex;gap:8px}
-.redes a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--choco);color:var(--crema);font-weight:700;font-size:15px;text-decoration:none}
-.regalo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-top:4px}
-.regalo b{display:block;font-size:14px;white-space:nowrap}
-.regalo .redes{flex:none;gap:6px}
-.regalo .redes a{padding:0 12px;font-size:13px}
+.redes a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--choco);color:var(--crema);font-weight:700;font-size:14px;text-decoration:none}
+.regalo{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;font-size:12.5px}
+.regalo b{font-weight:600;white-space:nowrap}
+.regalo .redes{gap:12px}
+.regalo .redes a{padding:0;font-size:12.5px;background:none;color:var(--rojo);text-decoration:underline}
 .credito .redes{display:flex;justify-content:center;margin-top:8px}
 .firma .redes{margin:10px 0}
 .tope{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
 .tope h1{min-width:0;overflow-wrap:anywhere}
-.ayuda{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--terra);font-weight:700;font-size:15px}
-#guia details{background:var(--arenac);border-radius:16px;margin-top:8px}
-#guia summary{list-style:none;cursor:pointer;font-weight:700;padding:13px 15px;min-height:48px;display:flex;justify-content:space-between;gap:10px}
+.ayuda{min-height:44px;padding:0 0 0 12px;font-weight:700;font-size:14px;color:var(--rojo);text-decoration:underline}
+#guia details{background:var(--clara);border:1px solid var(--arenac);border-radius:14px;margin-top:6px}
+#guia summary{list-style:none;cursor:pointer;font-weight:700;font-size:14px;padding:11px 14px;min-height:46px;display:flex;justify-content:space-between;gap:10px}
 #guia summary::-webkit-details-marker{display:none}
 #guia summary::after{content:"+";font-size:22px;line-height:1;color:var(--terra)}
 #guia details[open] summary::after{content:"–"}
-#guia .cuerpo{padding:0 15px 15px;font-size:15px}
+#guia .cuerpo{padding:0 14px 14px;font-size:14px}
 #guia ol{padding-left:20px}#guia li{margin-bottom:7px}
 #guia .ejemplo{background:var(--crema);border-radius:12px;padding:10px 12px;margin-top:8px}
-.persona{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(245,238,227,.25);padding:9px 0;font-size:15px}
+.persona{border-top:1px solid rgba(245,238,227,.2);padding:8px 0;font-size:14px}
+.persona:first-child{margin-top:8px}
 .persona span{min-width:0;overflow-wrap:anywhere;font-weight:700}
-.persona small{display:block;font-weight:400;font-size:13px}
-.persona b{flex:none;text-align:right;font-size:14px;border-radius:99px;padding:5px 11px;background:var(--crema);color:var(--choco)}
-.persona b.da{background:var(--rosa)}
-.gasto .signo{flex:none;width:38px;height:38px;border-radius:12px;background:var(--arenac);display:grid;place-items:center;font-size:19px}
-.gasto.abono .signo{background:var(--rosa)}
-.vermas{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:14px;background:var(--arenac);font-weight:700}
-#masPago{background:var(--crema);color:var(--choco);border:2px solid var(--terra)}
-body.dos #mas,body.dos #masPago{font-size:16px;padding:15px 0;width:min(44vw,220px);transform:none}
+.persona small{font-weight:400;font-size:12.5px}
+.persona .barra{height:6px;margin:5px 0 4px;background:rgba(245,238,227,.2)}
+.persona b{flex:none;font-size:13px;color:var(--oro)}
+.persona b.da{color:var(--rosa)}
+.gasto .signo{flex:none;font-size:18px;width:24px;text-align:center}
+.gasto.abono b{color:var(--rojo)}
+.vermas{display:block;width:100%;min-height:44px;border-top:1px solid var(--arenac);font-weight:700;font-size:13px;color:var(--rojo)}
+#masPago{background:var(--clara);color:var(--choco);border:1.5px solid var(--terra)}
+body.dos #mas,body.dos #masPago{padding:0;width:min(42vw,180px);transform:none}
 body.dos #mas{left:auto;right:calc(50% + 5px)}
 body.dos #masPago{left:calc(50% + 5px)}
-.firma{text-align:center;margin-top:30px}
-.firma img{width:76px}
+.firma{text-align:center;margin-top:24px;font-size:13px}
+.firma img{width:54px}
 </style>
 </head>
 <body>
@@ -193,12 +226,12 @@ body.dos #masPago{left:calc(50% + 5px)}
     <button id="empezar">Empezar sin instalar</button>
     <button class="enlace" id="segura1" style="font-size:15px;padding:6px">¿Es segura? Sí, mira por qué</button>
   </div>
-  <p class="credito">Un regalo creado por <b>Valentina Botero</b><br>Sígueme: <b>@valenbotero_oficial</b><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span></p>
+  <p class="credito">Un regalo creado por <b>Valentina Botero</b><br>¡Gracias por tu apoyo! <b>@valenbotero_oficial</b><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span></p>
 </div>
 
 <main id="p-mes">
   <div class="tope"><h1 id="saludo"></h1><button class="ayuda" data-guia="mes" aria-label="Ayuda: cómo se usa">Ayuda</button></div>
-  <div class="regalo"><span>Un regalo de<b>@valenbotero_oficial</b></span><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span></div>
+  <div class="regalo"><b>@valenbotero_oficial</b><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span></div>
   <div class="mes">
     <button class="redondo" id="antes" aria-label="Mes anterior">‹</button>
     <b id="nombreMes"></b>
@@ -207,26 +240,39 @@ body.dos #masPago{left:calc(50% + 5px)}
   <section class="saldo" id="saldo">
     Te queda este mes
     <strong id="queda"></strong>
+    <div id="vUsado">
+      <div class="usado" role="img" id="usado"><i id="uGasto"></i><i id="uSuenos"></i></div>
+      <div class="leyenda"><span id="tGasto"></span><span id="tSuenos" style="--c:var(--oro)"></span></div>
+    </div>
     <div class="dia" id="dia" hidden></div>
-    <div class="fila"><span>Entró</span><b id="entro"></b></div>
-    <div class="fila"><span>Gastaste</span><b id="gaste"></b></div>
-    <div class="fila" id="filaFalta"><span>De eso, te falta pagar</span><b id="falta"></b></div>
-    <div class="fila" id="filaAhorro"><span>Apartaste para tus sueños</span><b id="aparte"></b></div>
-    <div class="fila" id="filaReserva"><span>Te falta apartar para tus sueños</span><b id="reserva"></b></div>
-    <div class="fila" id="filaLugar"><span>La guardas en</span><b id="lugarMes"></b></div>
-    <button id="btnIngreso"></button>
+    <div class="pie">
+      <details id="detalle"><summary>Ver detalle</summary>
+        <div class="fila"><span>Entró</span><b id="entro"></b></div>
+        <div class="fila"><span>Gastaste</span><b id="gaste"></b></div>
+        <div class="fila" id="filaFalta"><span>De eso, te falta pagar</span><b id="falta"></b></div>
+        <div class="fila" id="filaAhorro"><span>Apartaste para tus sueños</span><b id="aparte"></b></div>
+        <div class="fila" id="filaReserva"><span>Te falta apartar para tus sueños</span><b id="reserva"></b></div>
+        <div class="fila" id="filaLugar"><span>La guardas en</span><b id="lugarMes"></b></div>
+      </details>
+      <button id="btnIngreso"></button>
+    </div>
   </section>
   <div class="charla"><img src="monedin.svg" alt="Monedín dice:"><p id="aviso" aria-live="polite"></p></div>
   <div id="vPagos" hidden>
-    <h2>¿Ya lo <em>pagaste</em>?</h2>
-    <p id="pPagos" style="margin-bottom:10px"></p>
-    <div id="pagos"></div>
+    <div class="cab"><h2>¿Ya lo <em>pagaste</em>?</h2><small id="nPagos"></small></div>
+    <div class="caja">
+      <div class="renglon"><p id="pPagos"></p><div class="barra"><i id="bPagos"></i></div></div>
+      <div id="pagos"></div>
+    </div>
   </div>
-  <h2>Tus <em>tres cajones</em></h2>
-  <div id="cajones"></div>
+  <div id="vCajones">
+    <h2>¿En qué se <em>te va</em>?</h2>
+    <div class="caja" id="cajones"></div>
+  </div>
   <h2>Tus gastos</h2>
-  <div id="lista"></div>
+  <div class="caja" id="lista"></div>
   <div class="ajustes">
+    <details id="ajustes"><summary><span>Ajustes<small>Tu nombre, tu moneda, guardar copia, borrar todo</small></span></summary>
     <label class="t" for="nombre">Tu nombre</label>
     <input type="text" id="nombre" maxlength="20" autocomplete="given-name">
     <label class="t" for="moneda">Tu moneda</label>
@@ -238,14 +284,15 @@ body.dos #masPago{left:calc(50% + 5px)}
     <button class="pastilla" id="instalar2">Poner Monedín en mi celular</button>
     <button class="pastilla" id="segura2">¿Es segura?</button>
     <button class="pastilla" id="deCero">Borrar todo y empezar de cero</button>
-    <div class="firma"><img src="monedin.svg" alt=""><p><b>Monedín</b> es una aplicación creada por <b>Valentina Botero</b>.</p><p>¿Te sirvió? Sígueme: <b>@valenbotero_oficial</b></p><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span><p class="chico">© 2026 Valentina Botero. Todos los derechos reservados.</p></div>
+    </details>
+    <div class="firma"><img src="monedin.svg" alt=""><p><b>Monedín</b> es una aplicación creada por <b>Valentina Botero</b>.</p><p><b>¡Gracias por tu apoyo!</b></p><p>¿Te sirvió? Sígueme: <b>@valenbotero_oficial</b></p><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span><p class="chico">© 2026 Valentina Botero. Todos los derechos reservados.</p></div>
   </div>
 </main>
 
 <main id="p-metas" hidden>
   <div class="tope"><h1>Mis <em>sueños 2027</em></h1><button class="ayuda" data-guia="metas" aria-label="Ayuda: cómo se usa">Ayuda</button></div>
   <div class="charla"><img src="monedin.svg" alt="Monedín dice:"><p id="dMetas" aria-live="polite"></p></div>
-  <div class="saldo" id="resumenMetas" style="margin-bottom:16px">Llevas ahorrado<strong id="totalMetas"></strong><div class="fila"><span>Para cumplir tus fechas, aparta al mes</span><b id="alMes"></b></div></div>
+  <div class="saldo" id="resumenMetas" style="margin-bottom:16px">Llevas ahorrado<strong id="totalMetas"></strong><div class="usado" role="img" id="usadoMetas" style="margin-bottom:8px"><i id="uMetas" style="background:var(--oro)"></i></div><div class="fila"><span>Para cumplir tus fechas, aparta al mes</span><b id="alMes"></b></div></div>
   <div class="tablero" id="tablero"></div>
   <div id="vLugares" hidden>
     <h2>¿Dónde está <em>tu plata</em>?</h2>
@@ -262,19 +309,19 @@ body.dos #masPago{left:calc(50% + 5px)}
     <button class="pastilla" id="traer">Traer cuentas que me enviaron</button>
   </div>
   <div id="vGrupo" hidden>
-    <div class="mes"><button class="redondo" id="volver" aria-label="Volver a los grupos">‹</button><b id="nombreGrupo" style="font-size:20px"></b><button class="chico" id="editarGrupo" style="text-decoration:underline;min-height:44px">Editar</button></div>
+    <div class="mes"><button class="redondo" id="volver" aria-label="Volver a los grupos">‹</button><b id="nombreGrupo" style="font-size:17px"></b><button class="chico" id="editarGrupo" style="text-decoration:underline;min-height:44px">Editar</button></div>
     <section class="saldo">
       Han gastado en total
       <strong id="totalGrupo"></strong>
       <div id="personas"></div>
     </section>
     <h2>Quién le debe a <em>quién</em></h2>
-    <div id="deudas"></div>
+    <div class="caja" id="deudas"></div>
     <h2>Todos los <em>movimientos</em></h2>
-    <div id="listaGrupo"></div>
+    <div class="caja" id="listaGrupo"></div>
     <h2>Cuéntales a los <em>demás</em></h2>
     <button class="pastilla" id="resumen">Enviar a las otras personas</button>
-    <p class="chico" style="margin-top:8px">Les llega el resumen y un enlace para tener estas cuentas en su Monedín. Quien tenga ese enlace puede verlas, así que mándalo solo a tu grupo. Si alguien anota algo nuevo, que lo vuelva a enviar.</p>
+    <p class="chico" style="margin-top:8px">Les llega un enlace con estas cuentas. Quien lo tenga puede verlas: mándalo solo a tu grupo. Si anotan algo nuevo, envíenlo otra vez.</p>
     <p class="chico" style="margin-top:14px">Estas cuentas no se suman a tu mes. Si quieres contar tu parte, anótala también en "Mi mes".</p>
   </div>
 </main>
@@ -282,9 +329,9 @@ body.dos #masPago{left:calc(50% + 5px)}
 <button class="mas" id="mas"></button>
 <button class="mas" id="masPago" hidden>+ Nuevo pago</button>
 <nav>
-  <button data-p="mes">Mi mes</button>
-  <button data-p="metas">Mis sueños</button>
-  <button data-p="grupos">Compartidos</button>
+  <button data-p="mes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h2"/></svg>Mi mes</button>
+  <button data-p="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/></svg>Mis sueños</button>
+  <button data-p="grupos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 19.500c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6zM16 4.800a3.500 3.500 0 010 6.400M18.500 14.300c1.900.9 3 2.700 3 5.200"/></svg>Compartidos</button>
 </nav>
 
 <dialog id="dHola">
@@ -335,11 +382,13 @@ body.dos #masPago{left:calc(50% + 5px)}
     <input type="text" id="nota" maxlength="60" autocomplete="off">
     <label class="check" id="lRepite"><input type="checkbox" id="repite"> Que aparezca solo cada mes</label>
     <div id="vPagado"><span class="t">¿Ya lo pagaste?</span><div class="chips"><button type="button" class="chip" id="pagSi">Pagado</button><button type="button" class="chip" id="pagNo">Pendiente</button></div></div>
+    <details id="vNotas"><summary>Notas y enlace para pagar</summary>
     <label class="t" for="apunte">Notas importantes (si quieres)</label>
     <textarea id="apunte" maxlength="300" placeholder="Número de referencia, qué día vence, a quién se le paga" style="min-height:84px"></textarea>
     <label class="t" for="gEnlace">Enlace para pagar (si quieres)</label>
     <input type="text" id="gEnlace" maxlength="500" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="www.tubanco.com">
     <p class="chico" style="margin-top:6px">De tus tarjetas, anota solo los últimos 4 números. Nunca claves ni el código de atrás.</p>
+    </details>
     <p class="error" id="eGasto" hidden></p>
     <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
     <button type="button" class="borrar" id="borrar">Borrar este gasto</button>

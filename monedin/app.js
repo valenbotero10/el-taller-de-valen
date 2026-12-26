@@ -263,15 +263,27 @@ function pintarMes() {
   $("dia").textContent = libre <= 0 ? "Lo que te queda es para tus sueños. Si gastas de ahí, tardan un poquito más."
     : (faltan === 1 ? "Hoy es el último día: puedes gastar " + plata(libre) : "Puedes gastar " + plata(libre / faltan) + " al día hasta fin de mes") + (reserva ? ", sin tocar tus sueños" : "");
 
+  // La barrita: qué parte de lo que entró ya se fue en gastos y qué parte va para los sueños.
+  const parte = n => ingreso ? n / Math.max(ingreso, total + ahorro) * 100 : 0, usado = ingreso ? Math.round((total + ahorro) / ingreso * 100) : 0;
+  $("vUsado").hidden = !ingreso;
+  $("uGasto").style.width = parte(total) + "%"; $("uSuenos").style.width = parte(ahorro) + "%";
+  $("usado").ariaLabel = "Has usado el " + usado + "% de lo que entró";
+  $("tGasto").textContent = "Gastos " + plata(total);
+  $("tSuenos").textContent = "Sueños " + plata(ahorro); $("tSuenos").hidden = !ahorro;
+  $("detalle").hidden = !ingreso && !total && !ahorro;
+  $("btnIngreso").classList.toggle("primero", !ingreso);
+
   const sumas = Object.keys(CAJONES).map(k => [k, sumar(gastos.filter(g => g.cajon === k))]);
   const max = Math.max(...sumas.map(s => s[1])), mayores = sumas.filter(s => s[1] === max);
   const mayor = max > 0 && mayores.length === 1 ? mayores[0][0] : null;
   $("aviso").textContent = decirMes({ mes, gastos, ingreso, queda, mayor });
 
+  $("vCajones").hidden = !total;
   $("cajones").replaceChildren(...sumas.map(([k, s]) => {
-    const i = h("i"); i.style.width = (total ? s / total * 100 : 0) + "%";
-    return h("div", { className: "cajon" + (k === mayor ? " mayor" : "") },
-      h("div", { className: "fila" }, h("b", {}, CAJONES[k][0]), h("b", {}, plata(s))), h("p", {}, CAJONES[k][1]), h("div", { className: "barra" }, i));
+    const pct = total ? s / total * 100 : 0, i = h("i"); i.style.width = pct + "%";
+    const fila = h("div", { className: "renglon cajon-" + k }, h("div", { className: "fila" }, h("span", { className: "punto" }, CAJONES[k][0]), h("b", {}, plata(s), h("small", {}, total ? " · " + Math.round(pct) + "%" : ""))), h("div", { className: "barra" }, i));
+    fila.style.setProperty("--c", { fijos: "var(--choco)", repiten: "var(--terra)", nada: "var(--oro)" }[k]);
+    return fila;
   }));
 
   const orden = [...gastos].sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id.localeCompare(a.id));
@@ -301,10 +313,12 @@ function pintarPagos(mes, gastos) {
   const viejos = mes === mesDe(new Date()) ? datos.gastos.filter(g => g.fecha.slice(0, 7) < mes && debe(g)).sort((a, b) => a.fecha.localeCompare(b.fecha)) : [];
   const todos = [...viejos, ...gastos.filter(seSigue).sort((a, b) => !debe(a) - !debe(b))], faltan = todos.filter(debe);
   $("vPagos").hidden = !todos.length;
-  $("pPagos").textContent = !faltan.length ? "¡Todo pagado! Qué descanso." : (faltan.length === 1 ? "Te falta 1 pago: " : "Te faltan " + faltan.length + " pagos: ") + plata(faltan.reduce((s, g) => s + debe(g), 0)) + ". Cuando pagues uno, toca \"Pendiente\".";
-  $("pagos").replaceChildren(...todos.map(g => h("div", { className: "pago" + (debe(g) ? " falta" : " listo") }, h("button", { onclick: () => abrirPago(g) },
+  $("pPagos").textContent = !faltan.length ? "¡Todo pagado! Qué descanso." : (faltan.length === 1 ? "Te falta 1 pago: " : "Te faltan " + faltan.length + " pagos: ") + plata(faltan.reduce((s, g) => s + debe(g), 0)) + ". Toca \"Pendiente\" cuando pagues.";
+  $("nPagos").textContent = todos.length - faltan.length + " de " + todos.length + " pagados";
+  $("bPagos").style.width = (todos.length ? (todos.length - faltan.length) / todos.length * 100 : 0) + "%";
+  listaCorta("pagos", todos.map(g => h("div", { className: "pago" + (debe(g) ? " falta" : " listo") }, h("button", { onclick: () => abrirPago(g) },
     h("span", {}, nombreGasto(g), h("small", {}, plata(g.monto) + (viejos.includes(g) ? " · de " + soloMes(g.fecha) : "") + (g.apunte || g.enlace ? " · con notas" : "")))),
-    h("button", { ariaLabel: nombreGasto(g) + (debe(g) ? ": pendiente. Marcar como pagado" : ": pagado. Marcar como pendiente"), onclick: () => pagar(g, !!debe(g)) }, h("i", {}, debe(g) ? "Pendiente" : "✓ Pagado")))));
+    h("button", { ariaLabel: nombreGasto(g) + (debe(g) ? ": pendiente. Marcar como pagado" : ": pagado. Marcar como pendiente"), onclick: () => pagar(g, !!debe(g)) }, h("i", {}, debe(g) ? "Pendiente" : "✓ Pagado")))), "");
 }
 function abrirPago(g) {
   viendo = g;
@@ -347,6 +361,7 @@ function abrirGasto(g) {
   $("borrar").hidden = !g;
   $("apunte").value = g?.apunte || ""; $("gEnlace").value = g?.enlace || "";
   marcarPago(!g || !seSigue(g) || !debe(g)); verPagado();
+  $("vNotas").open = !!g && (seSigue(g) || !!g.apunte || !!g.enlace);
   error("eGasto");
   $("dGasto").showModal();
   if (!g) $("monto").focus();
@@ -357,7 +372,7 @@ $("fGasto").onsubmit = e => {
   const monto = aNumero($("monto").value);
   if (error("eGasto", !monto ? "Escribe cuánto fue." : !cajon ? "Elige un cajón."
     : hayTarjeta($("apunte").value) || hayTarjeta($("nota").value) ? "Eso parece el número completo de una tarjeta. Por tu seguridad, deja solo los últimos 4."
-    : $("gEnlace").value.trim() && !enlaceSeguro($("gEnlace").value) ? "Ese enlace no se ve bien. Cópialo completo, como www.tubanco.com." : "")) return;
+    : $("gEnlace").value.trim() && !enlaceSeguro($("gEnlace").value) ? "Ese enlace no se ve bien. Cópialo completo, como www.tubanco.com." : "")) { if (hayTarjeta($("apunte").value) || $("gEnlace").value.trim()) $("vNotas").open = true; return; }
   const hoy = new Date(), esHoy = mesDe(ver) === mesDe(hoy);
   const g = editando || { id: nuevoId(), fecha: esHoy ? diaDe(hoy) : mesDe(ver) + "-01", fijo: null };
   const extra = { apunte: $("apunte").value.trim(), enlace: enlaceSeguro($("gEnlace").value) };
@@ -446,15 +461,18 @@ function pintarMetas() {
   $("resumenMetas").hidden = !datos.metas.length;
   $("totalMetas").textContent = plata(sumar(datos.metas.map(m => ({ monto: llevas(m) }))));
   $("alMes").textContent = plata(sumar(datos.metas.map(m => ({ monto: cuota(m) }))));
+  const valor = datos.metas.reduce((t, m) => t + m.valor, 0), va = datos.metas.reduce((t, m) => t + Math.min(m.valor, llevas(m)), 0);
+  $("uMetas").style.width = (valor ? va / valor * 100 : 0) + "%"; $("usadoMetas").ariaLabel = "Llevas el " + (valor ? Math.floor(va / valor * 100) : 0) + "% de todos tus sueños";
   pintarLugares();
   if (!datos.metas.length) return $("tablero").replaceChildren(h("p", { className: "vacio", style: "grid-column:1/-1" }, "Aquí va tu tablero. ¿Qué quieres lograr en 2027? Agrega tu primer sueño con el botón de abajo."));
   $("tablero").replaceChildren(...[...datos.metas].sort((a, b) => a.fecha.localeCompare(b.fecha)).map(m => {
     const pct = Math.min(100, Math.floor(llevas(m) / m.valor * 100 + 1e-9)), listo = llevas(m) >= m.valor - 1e-6;
     const cara = c => m.foto ? h("img", { src: m.foto, alt: "", className: c }) : h("div", { className: c, ariaHidden: "true" }, m.dibujo);
     const color = cara("color"); color.style.clipPath = `inset(${100 - pct}% 0 0 0)`;
+    const barra = h("i"); barra.style.width = pct + "%";
     return h("button", { className: "meta" + (listo ? " lista" : ""), onclick: () => abrirAbono(m) },
       h("div", { className: "foto" }, cara("gris"), color, h("b", {}, pct + "%")),
-      h("div", { className: "txt" }, h("b", {}, m.nombre), plata(llevas(m)) + " de " + plata(m.valor), h("br"),
+      h("div", { className: "txt" }, h("b", {}, m.nombre), h("div", { className: "barra" }, barra), plata(llevas(m)) + " de " + plata(m.valor), h("br"),
         listo ? "¡Lo lograste!" : m.fecha < mesDe(new Date()) ? "Se pasó la fecha. Tócalo y cámbiala." : "Aparta " + plata(cuota(m)) + " al mes hasta " + mesTexto(m.fecha)));
   }));
 }
@@ -572,7 +590,7 @@ function pintarGrupos() {
 
   $("nombreGrupo").textContent = g.nombre;
   const ds = deudas(g);
-  $("deudas").replaceChildren(...(ds.length ? ds.map(d => h("div", { className: "deuda" }, h("b", {}, frase(g, d)), h("br"),
+  $("deudas").replaceChildren(...(ds.length ? ds.map(d => h("div", { className: "deuda" }, h("b", {}, frase(g, d)),
     h("button", { onclick: () => mensaje("¿" + nombreDe(g, d.de) + " ya le pagó " + plata(d.monto) + " a " + nombreDe(g, d.a) + "?", "Sí, ya pagó", () => {
       g.gastos.push({ id: idPago(g, d), mod: Date.now(), nota: "", monto: d.monto, pago: d.de, entre: [d.a], fecha: diaDe(new Date()), saldo: true }); guardar(); pintar();
     }) }, "Ya se pagó"))) : [h("p", { className: "vacio" }, g.gastos.length ? "Están a mano. Nadie debe nada." : "Anota el primer gasto con el botón de abajo.")]));
@@ -583,8 +601,10 @@ function pintarGrupos() {
   $("personas").replaceChildren(...g.personas.map(p => {
     const puso = sumar(gastos.filter(c => c.pago === p.id)), toca = gastos.reduce((s, c) => s + (c.entre.includes(p.id) ? c.monto / c.entre.length : 0), 0);
     const debe = sumar(ds.filter(d => d.de === p.id)), recibe = sumar(ds.filter(d => d.a === p.id));
-    return h("div", { className: "persona" }, h("span", {}, p.nombre, h("small", {}, "Puso " + plata(puso)), h("small", {}, "Le tocan " + plata(toca))),
-      h("b", { className: debe ? "da" : "" }, debe ? "Debe " + plata(debe) : recibe ? "Le deben " + plata(recibe) : "A mano"));
+    const barra = h("i"); barra.style.width = (gastos.length ? puso / sumar(gastos) * 100 : 0) + "%";
+    return h("div", { className: "persona" }, h("div", { className: "fila", style: "padding:0;font-size:14px" }, h("span", {}, p.nombre),
+      h("b", { className: debe ? "da" : "" }, debe ? "Debe " + plata(debe) : recibe ? "Le deben " + plata(recibe) : "A mano")),
+      h("div", { className: "barra" }, barra), h("small", {}, "Puso " + plata(puso) + " · le tocan " + plata(toca)));
   }));
   listaCorta("listaGrupo", [...g.gastos].reverse().map(c => h("button", { className: "gasto" + (c.saldo ? " abono" : ""), onclick: () => c.saldo ? abrirAbonar(c) : abrirComp(c) },
     h("i", { className: "signo", style: "font-style:normal", ariaHidden: "true" }, c.saldo ? "🤝" : "🧾"),
@@ -793,8 +813,8 @@ const GUIA = [
   ["metas", "Crear un sueño y ahorrar", ["En *Mis sueños*, toca *+ Nuevo sueño*.", "Escribe qué quieres, cuánto cuesta y para qué mes. Ponle una foto.", "Cuando ahorres, toca tu sueño, escribe cuánto y toca *Apartar*."], "La foto se va llenando de color. Yo no guardo tu plata: guárdala en tu banco o donde prefieras.", ["Crear mi primer sueño", () => { ir("metas"); abrirMeta(); }]],
   ["grupos", "Dividir gastos con otras personas", ["En *Compartidos*, toca *+ Nuevo grupo* y escribe los nombres.", "Toca *+ Nuevo gasto*: qué pagaron, cuánto y quién lo pagó.", "Arriba sale el total y quién le debe a quién.", "Cuando alguien le devuelva plata a otra persona, toca *Ya se pagó*. Si fue solo una parte, toca *+ Nuevo pago*."], "", ["Crear un grupo", () => { ir("grupos"); abrirGrupo(); }]],
   ["grupos", "Enviarles las cuentas a los demás", ["Entra al grupo y toca *Enviar a las otras personas*.", "Escoge WhatsApp y el chat.", "Ellos tocan el enlace y agregan las cuentas a su Monedín."], "No se actualiza solo: si alguien anota algo nuevo, lo vuelve a enviar."],
-  ["mes", "Cambiar de celular sin perder nada", ["Al final de *Mi mes*, toca *Guardar copia* y mándate ese archivo.", "En el celular nuevo, abre Monedín y toca *Traer una copia*."], ""],
-  ["mes", "Borrar todo y empezar de cero", ["Baja hasta el final de *Mi mes*.", "Toca *Borrar todo y empezar de cero* y confirma."], "Se borra solo lo de tu celular. Las personas con las que compartes un grupo conservan su copia."]
+  ["mes", "Cambiar de celular sin perder nada", ["Al final de *Mi mes*, abre *Ajustes*, toca *Guardar copia* y mándate ese archivo.", "En el celular nuevo, abre Monedín, entra a *Ajustes* y toca *Traer una copia*."], ""],
+  ["mes", "Borrar todo y empezar de cero", ["Baja hasta el final de *Mi mes* y abre *Ajustes*.", "Toca *Borrar todo y empezar de cero* y confirma."], "Se borra solo lo de tu celular. Las personas con las que compartes un grupo conservan su copia."]
 ];
 for (const [, titulo, pasos, ejemplo, boton] of GUIA) $("guia").append(h("details", { name: "guia" }, h("summary", {}, titulo), h("div", { className: "cuerpo" },
   h("ol", {}, ...pasos.map(p => h("li", {}, ...p.split("*").map((t, i) => i % 2 ? h("b", {}, t) : t)))),
