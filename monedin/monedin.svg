@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 26 224 216"><g fill="none" stroke="#2B1A14" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 24 242 218"><style>.brazo{transform-origin:196px 108px;animation:saludar 3.2s infinite ease-in-out}@keyframes saludar{0%,48%,100%{transform:rotate(-6deg)}8%,24%,40%{transform:rotate(14deg)}16%,32%{transform:rotate(-10deg)}}@media(prefers-reduced-motion:reduce){.brazo{animation:none}}</style><g fill="none" stroke="#2B1A14" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
 <path d="M94 190v32M146 190v32"/>
 <path fill="#F5EEE3" stroke-width="6" d="M98 218v16H70c-4-12 8-18 28-16zM142 218v16h28c4-12-8-18-28-16z"/>
 <path d="M42 132c-20 4-26 22-8 34"/><circle cx="38" cy="168" r="11" fill="#F5EEE3" stroke-width="6"/>
