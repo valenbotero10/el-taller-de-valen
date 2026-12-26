@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 26 224 216"><g fill="none" stroke="#2B1A14" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+<path d="M94 190v32M146 190v32"/>
+<path fill="#F5EEE3" stroke-width="6" d="M98 218v16H70c-4-12 8-18 28-16zM142 218v16h28c4-12-8-18-28-16z"/>
+<path d="M42 132c-20 4-26 22-8 34"/><circle cx="38" cy="168" r="11" fill="#F5EEE3" stroke-width="6"/>
+<g class="brazo"><path d="M196 108c18-6 24-22 24-40"/><circle cx="220" cy="58" r="13" fill="#F5EEE3" stroke-width="6"/></g>
+<circle cx="120" cy="116" r="84" fill="#F2B84B"/>
+<circle cx="120" cy="116" r="69" stroke="#D8912A" stroke-width="5"/>
+<path stroke="#FBE3A6" stroke-width="7" d="M66 92c7-17 18-28 34-34"/>
+<path stroke-width="6" d="M130 67c-4-6-20-7-20 2s21 5 21 14-17 9-22 2M120 55v42"/>
+</g>
+<ellipse cx="76" cy="138" rx="11" ry="7" fill="#E58A6B"/><ellipse cx="164" cy="138" rx="11" ry="7" fill="#E58A6B"/>
+<g class="ojos"><ellipse cx="93" cy="118" rx="9" ry="12" fill="#2B1A14"/><ellipse cx="147" cy="118" rx="9" ry="12" fill="#2B1A14"/><circle cx="96" cy="113" r="3.6" fill="#fff"/><circle cx="150" cy="113" r="3.6" fill="#fff"/></g>
+<path fill="#2B1A14" stroke="#2B1A14" stroke-width="5" stroke-linejoin="round" d="M100 136h40c0 32-40 32-40 0z"/><path fill="#E58A6B" d="M109 153c6-7 16-7 22 0-5 8-17 8-22 0z"/></svg>

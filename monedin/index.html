@@ -1,0 +1,411 @@
+<!doctype html>
+<!-- Monedín: aplicación creada por Valentina Botero. Instagram: @valenbotero_oficial. © 2026 Valentina Botero. Todos los derechos reservados. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Candado de seguridad: solo usa archivos de esta misma carpeta. No puede enviar datos ni traer nada de otros sitios. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monedín</title>
+<meta name="author" content="Valentina Botero">
+<meta name="description" content="Cuida tu plata, organízala y cumple tus sueños. Una aplicación gratis creada por Valentina Botero.">
+<meta property="og:title" content="Monedín: cuida tu plata">
+<meta property="og:description" content="Una aplicación gratis creada por Valentina Botero.">
+<meta property="og:image" content="https://valenbotero10.github.io/el-taller-de-valen/monedin/icono-512.png">
+<meta name="theme-color" content="#F5EEE3">
+<meta name="apple-mobile-web-app-title" content="Monedín">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<style>
+@font-face{font-family:Jakarta;src:url(fonts/jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Titulo;src:url(fonts/serif.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{color-scheme:light;--choco:#2B1A14;--crema:#F5EEE3;--terra:#C2603E;--arenac:#E6D3BA;--arena:#C9A98B;--rosa:#F0CFC8;--rojo:#9c3d1f}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--crema)}
+body{font:16px/1.4 Jakarta,system-ui,sans-serif;color:var(--choco);padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 170px);max-width:520px;margin:0 auto}
+h1{font-size:30px;font-weight:800}
+h1 em,h2 em{font-family:Titulo,serif;font-weight:400;color:var(--terra)}
+h2{font-size:19px;margin:26px 0 10px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.intro{margin:6px 0 16px}
+.mes{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.redondo{width:44px;height:44px;border-radius:50%;background:var(--arenac);font-size:20px}
+.saldo{background:var(--choco);color:var(--crema);border-radius:24px;padding:20px}
+.saldo strong{display:block;font-size:42px;line-height:1.15;font-weight:800;margin:2px 0 8px;overflow-wrap:anywhere}
+.saldo.rojo strong{color:var(--rosa)}
+.dia{background:var(--terra);color:#fff;border-radius:14px;padding:10px 12px;font-weight:700;margin-bottom:12px}
+.fila{display:flex;justify-content:space-between;gap:10px}
+.saldo .fila{font-size:15px;padding:2px 0}
+.saldo button{margin-top:10px;text-decoration:underline;padding:8px 0;font-weight:700}
+.cajon{background:var(--arenac);border-radius:18px;padding:14px;margin-bottom:10px}
+.cajon.mayor{background:var(--rosa);outline:3px solid var(--terra)}
+.cajon p,.chico{font-size:14px}
+.barra{height:8px;border-radius:9px;background:var(--crema);margin-top:10px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--terra)}
+.gasto{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 2px;border-bottom:1px solid var(--arena)}
+.gasto span{flex:1;min-width:0;overflow-wrap:anywhere}
+.gasto small{display:block;font-size:13px}
+.vacio{background:var(--arenac);border-radius:18px;padding:16px}
+.mas{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--terra);color:#fff;font-weight:800;font-size:18px;border-radius:99px;padding:15px 28px;white-space:nowrap;box-shadow:0 8px 22px rgba(43,26,20,.3);z-index:2}
+nav{position:fixed;inset:auto 0 0;background:var(--choco);display:flex;justify-content:center;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);z-index:2}
+nav button{flex:1;max-width:170px;color:var(--crema);min-height:52px;border-radius:14px;font-size:14px;font-weight:700}
+nav button[aria-current=page]{background:var(--terra);color:#fff}
+.pastilla{display:inline-block;background:var(--arenac);border-radius:99px;padding:11px 16px;margin:8px 6px 0 0;cursor:pointer;font-weight:700;font-size:15px}
+.pastilla.fuerte{background:var(--choco);color:var(--crema)}
+.ajustes{margin-top:34px;font-size:15px}
+.tablero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.meta{background:var(--arenac);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.meta.lista{outline:3px solid var(--terra)}
+.foto{position:relative;aspect-ratio:1;width:100%;overflow:hidden;background:var(--crema)}
+.foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font-size:72px;background:var(--rosa)}
+.foto .gris{filter:grayscale(1);opacity:.4}
+.foto b{inset:auto auto 8px 8px;width:auto;height:auto;background:var(--choco);color:var(--crema);border-radius:99px;padding:3px 10px;font-size:14px}
+.meta div.txt{padding:11px 12px 13px;font-size:14px;overflow-wrap:anywhere}
+.meta div.txt b{display:block;font-size:16px}
+.tarjeta{display:block;width:100%;text-align:left;background:var(--arenac);border-radius:18px;padding:15px;margin-bottom:10px;overflow-wrap:anywhere}
+.tarjeta b{display:block;font-size:17px}
+.deuda{background:var(--choco);color:var(--crema);border-radius:18px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere}
+.deuda button{background:var(--terra);color:#fff;border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px;margin-top:9px}
+dialog{border:0;border-radius:24px;background:var(--crema);color:var(--choco);padding:20px;width:min(94vw,460px);max-height:92dvh;overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(43,26,20,.6)}
+dialog h3{font-size:21px;line-height:1.25;margin-bottom:8px}
+label.t,.t{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input[type=text],input[type=month],select{width:100%;min-height:50px;background:#fff;border:2px solid var(--arena);border-radius:14px;padding:10px 12px;font-size:18px;appearance:none}
+.op{display:block;width:100%;text-align:left;background:var(--arenac);border:2px solid transparent;border-radius:14px;padding:11px 12px;margin-bottom:7px;font-weight:700}
+.op small{display:block;font-weight:400;font-size:13px}
+.op[aria-pressed=true],.chip[aria-pressed=true]{background:var(--rosa);border-color:var(--terra)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--arenac);border:2px solid transparent;border-radius:99px;padding:9px 14px;min-height:44px;font-weight:700}
+.chip.dibujo{font-size:24px;padding:4px 10px}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700;min-height:44px}
+.check input{width:24px;height:24px;accent-color:var(--terra);flex:none}
+.acciones{display:flex;gap:8px;margin-top:18px}
+.acciones button{flex:1;border-radius:99px;padding:13px;font-weight:800;background:var(--arenac)}
+.acciones .ok{background:var(--choco);color:var(--crema)}
+.borrar{display:block;margin:12px auto 0;padding:8px;color:var(--rojo);font-weight:700;text-decoration:underline}
+.error{color:var(--rojo);font-size:15px;margin-top:10px;font-weight:700}
+.chip.chica{font-size:14px;padding:6px 12px;margin-top:7px}
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+#inicio{position:fixed;inset:0;z-index:5;background:radial-gradient(circle at 50% 34%,var(--rosa) 0 150px,transparent 151px),var(--crema);display:flex;flex-direction:column;align-items:center;padding:calc(34vh - 118px) 24px calc(env(safe-area-inset-bottom) + 20px);text-align:center;transition:opacity .35s;overflow:hidden auto}
+#inicio.fuera{opacity:0;pointer-events:none}
+#inicio>*{flex:none}
+#mono{width:236px;height:236px;overflow:visible;animation:llegar .8s both cubic-bezier(.3,1.5,.6,1)}
+#mono .brazo{transform-origin:196px 108px;animation:saludar .5s .8s 5 alternate ease-in-out}
+#mono .ojos{transform-origin:120px 118px;animation:pestanear 3s 1.2s infinite}
+#inicio u{position:absolute;top:-50px;width:34px;height:34px;border-radius:50%;background:#F2B84B;border:4px solid var(--choco);display:grid;place-items:center;font-weight:800;font-size:16px;text-decoration:none;animation:llover 2.4s both ease-in}
+@keyframes llegar{from{transform:translateY(-110vh) rotate(-200deg)}to{transform:none}}
+@keyframes saludar{from{transform:rotate(-8deg)}to{transform:rotate(16deg)}}
+@keyframes pestanear{0%,92%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes llover{to{transform:translateY(115vh) rotate(300deg)}}
+@keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#marca{font-size:52px;font-weight:800;line-height:1.1;margin-top:34px;animation:subir .45s .7s both}
+.lemas{font-size:20px;font-weight:700;margin-top:6px;overflow-wrap:anywhere;max-width:100%}
+.lemas span{display:block;animation:subir .45s 1s both}
+.lemas span:nth-child(2){animation-delay:1.35s;font-family:Titulo,serif;font-style:italic;font-weight:400;font-size:29px;color:var(--terra)}
+.botones{display:grid;gap:4px;margin-top:20px;animation:subir .45s 1.7s both}
+.botones button{border-radius:99px;padding:14px 30px;font-weight:800;font-size:17px}
+.botones .principal{background:var(--terra);color:#fff;font-size:18px}
+.credito{font-size:14px;margin-top:auto;padding-top:14px;animation:subir .45s 1.7s both}
+#inicio.corto :is(#mono,#marca,.lemas span,.credito){animation-duration:.45s;animation-delay:0s}
+#inicio.corto u{display:none}
+@media(max-height:700px){#mono{width:180px;height:180px}#inicio{padding-top:44px;background:radial-gradient(circle at 50% 130px,var(--rosa) 0 112px,transparent 113px),var(--crema)}#marca{margin-top:16px;font-size:44px}}
+@media(prefers-reduced-motion:reduce){#inicio *{animation:none!important}#inicio u{display:none}}
+.charla{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
+.charla img{width:64px;height:62px;flex:none}
+.charla p{position:relative;flex:1;min-width:0;background:var(--rosa);border-radius:18px;padding:13px 15px;font-size:15px;overflow-wrap:anywhere}
+.charla p::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--rosa);border-left:0;border-left-width:0}
+.pasos{padding-left:22px;margin-top:10px}
+.pasos li{margin-bottom:9px}
+.enlace{text-decoration:underline;font-weight:700;padding:8px 0;min-height:44px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff;border:2px solid var(--arena);border-radius:14px;padding:10px 12px}
+.lista-si{padding-left:20px}.lista-si li{margin-bottom:9px}
+.firma{text-align:center;margin-top:30px}
+.firma img{width:76px}
+.firma a{color:inherit;font-weight:700}
+</style>
+</head>
+<body>
+<div id="inicio">
+  <u aria-hidden="true" style="left:8%;animation-delay:.3s">$</u><u aria-hidden="true" style="left:78%;animation-delay:.55s">$</u><u aria-hidden="true" style="left:26%;animation-delay:.9s">$</u><u aria-hidden="true" style="left:62%;animation-delay:1.15s">$</u><u aria-hidden="true" style="left:88%;animation-delay:1.4s">$</u>
+  <svg id="mono" viewBox="0 0 240 240" role="img" aria-label="Monedín, una monedita que saluda"><g fill="none" stroke="#2B1A14" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+<path d="M94 190v32M146 190v32"/>
+<path fill="#F5EEE3" stroke-width="6" d="M98 218v16H70c-4-12 8-18 28-16zM142 218v16h28c4-12-8-18-28-16z"/>
+<path d="M42 132c-20 4-26 22-8 34"/><circle cx="38" cy="168" r="11" fill="#F5EEE3" stroke-width="6"/>
+<g class="brazo"><path d="M196 108c18-6 24-22 24-40"/><circle cx="220" cy="58" r="13" fill="#F5EEE3" stroke-width="6"/></g>
+<circle cx="120" cy="116" r="84" fill="#F2B84B"/>
+<circle cx="120" cy="116" r="69" stroke="#D8912A" stroke-width="5"/>
+<path stroke="#FBE3A6" stroke-width="7" d="M66 92c7-17 18-28 34-34"/>
+<path stroke-width="6" d="M130 67c-4-6-20-7-20 2s21 5 21 14-17 9-22 2M120 55v42"/>
+</g>
+<ellipse cx="76" cy="138" rx="11" ry="7" fill="#E58A6B"/><ellipse cx="164" cy="138" rx="11" ry="7" fill="#E58A6B"/>
+<g class="ojos"><ellipse cx="93" cy="118" rx="9" ry="12" fill="#2B1A14"/><ellipse cx="147" cy="118" rx="9" ry="12" fill="#2B1A14"/><circle cx="96" cy="113" r="3.6" fill="#fff"/><circle cx="150" cy="113" r="3.6" fill="#fff"/></g>
+<path fill="#2B1A14" stroke="#2B1A14" stroke-width="5" stroke-linejoin="round" d="M100 136h40c0 32-40 32-40 0z"/><path fill="#E58A6B" d="M109 153c6-7 16-7 22 0-5 8-17 8-22 0z"/></svg>
+  <p id="marca">Monedín</p>
+  <p class="lemas" id="lemas"></p>
+  <div class="botones" id="botones">
+    <button class="principal" id="instalar1">Ponerla en mi celular</button>
+    <button id="empezar">Empezar sin instalar</button>
+    <button class="enlace" id="segura1" style="font-size:15px;padding:6px">¿Es segura? Sí, mira por qué</button>
+  </div>
+  <p class="credito">Creada por <b>Valentina Botero</b></p>
+</div>
+
+<main id="p-mes">
+  <h1 id="saludo"></h1>
+  <div class="mes">
+    <button class="redondo" id="antes" aria-label="Mes anterior">‹</button>
+    <b id="nombreMes"></b>
+    <button class="redondo" id="despues" aria-label="Mes siguiente">›</button>
+  </div>
+  <section class="saldo" id="saldo">
+    Te queda este mes
+    <strong id="queda"></strong>
+    <div class="dia" id="dia" hidden></div>
+    <div class="fila"><span>Entró</span><b id="entro"></b></div>
+    <div class="fila"><span>Gastaste</span><b id="gaste"></b></div>
+    <div class="fila" id="filaAhorro"><span>Apartaste para tus sueños</span><b id="aparte"></b></div>
+    <div class="fila" id="filaLugar"><span>La guardas en</span><b id="lugarMes"></b></div>
+    <button id="btnIngreso"></button>
+  </section>
+  <div class="charla"><img src="monedin.svg" alt="Monedín dice:"><p id="aviso" aria-live="polite"></p></div>
+  <h2>Tus <em>tres cajones</em></h2>
+  <div id="cajones"></div>
+  <h2>Tus gastos</h2>
+  <div id="lista"></div>
+  <div class="ajustes">
+    <label class="t" for="nombre">Tu nombre</label>
+    <input type="text" id="nombre" maxlength="20" autocomplete="given-name">
+    <label class="t" for="moneda">Tu moneda</label>
+    <select id="moneda"></select>
+    <p style="margin-top:18px"><b>Tus datos viven solo en este celular.</b> Guarda una copia de vez en cuando, por si cambias de teléfono.</p>
+    <button class="pastilla" id="exportar">Guardar copia</button>
+    <label class="pastilla" for="importar" id="lImportar">Traer una copia</label>
+    <input type="file" id="importar" accept=".json,application/json" hidden>
+    <button class="pastilla" id="instalar2">Poner Monedín en mi celular</button>
+    <button class="pastilla" id="segura2">¿Es segura?</button>
+    <div class="firma"><img src="monedin.svg" alt=""><p><b>Monedín</b> es una aplicación creada por <b>Valentina Botero</b>.</p><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">@valenbotero_oficial</a><p class="chico">© 2026 Valentina Botero. Todos los derechos reservados.</p></div>
+  </div>
+</main>
+
+<main id="p-metas" hidden>
+  <h1>Mis <em>sueños 2027</em></h1>
+  <div class="charla"><img src="monedin.svg" alt="Monedín dice:"><p id="dMetas" aria-live="polite"></p></div>
+  <div class="saldo" id="resumenMetas" style="margin-bottom:16px">Llevas ahorrado<strong id="totalMetas"></strong><div class="fila"><span>Para cumplir tus fechas, aparta al mes</span><b id="alMes"></b></div></div>
+  <div class="tablero" id="tablero"></div>
+  <div id="vLugares" hidden>
+    <h2>¿Dónde está <em>tu plata</em>?</h2>
+    <div id="lugares"></div>
+    <p class="chico">La app no guarda ni mueve plata. Solo te ayuda a recordar dónde la tienes.</p>
+  </div>
+</main>
+
+<main id="p-grupos" hidden>
+  <div id="vGrupos">
+    <h1>Gastos <em>compartidos</em></h1>
+    <div class="charla"><img src="monedin.svg" alt="Monedín dice:"><p id="dGrupos" aria-live="polite"></p></div>
+    <div id="grupos"></div>
+    <button class="pastilla" id="traer">Traer cuentas que me enviaron</button>
+  </div>
+  <div id="vGrupo" hidden>
+    <div class="mes"><button class="redondo" id="volver" aria-label="Volver a los grupos">‹</button><b id="nombreGrupo" style="font-size:20px"></b><button class="chico" id="editarGrupo" style="text-decoration:underline;min-height:44px">Editar</button></div>
+    <h2>Quién le debe a <em>quién</em></h2>
+    <div id="deudas"></div>
+    <button class="pastilla" id="resumen">Enviar a las otras personas</button>
+    <p class="chico" style="margin-top:8px">Les llega el resumen y un enlace para tener estas cuentas en su Monedín. Quien tenga ese enlace puede verlas, así que mándalo solo a tu grupo. Si alguien anota algo nuevo, que lo vuelva a enviar.</p>
+    <h2>Lo que han pagado</h2>
+    <div id="listaGrupo"></div>
+    <p class="chico" style="margin-top:14px">Estas cuentas no se suman a tu mes. Si quieres contar tu parte, anótala también en "Mi mes".</p>
+  </div>
+</main>
+
+<button class="mas" id="mas"></button>
+<nav>
+  <button data-p="mes">Mi mes</button>
+  <button data-p="metas">Mis sueños</button>
+  <button data-p="grupos">Compartidos</button>
+</nav>
+
+<dialog id="dHola">
+  <form id="fHola" novalidate>
+    <div id="hola0">
+      <h3>¡Hola! Soy Monedín, tu amigo para cuidar la plata. ¿Cómo te llamas?</h3>
+      <p>Es solo para saludarte. Aquí no hay cuentas ni contraseñas: lo que escribes se queda en tu celular.</p>
+      <label class="t" for="holaNombre">Tu nombre</label>
+      <input type="text" id="holaNombre" maxlength="20" autocomplete="given-name">
+      <div class="acciones"><button type="button" id="saltar">Saltar</button><button type="button" class="ok" id="holaListo">Siguiente</button></div>
+    </div>
+    <div id="holaS" hidden>
+      <h3 id="holaTitulo"></h3>
+      <p>Cuéntame con confianza. Aquí nadie juzga.</p>
+      <div id="holaAnimo" style="margin-top:14px"></div>
+      <div class="acciones"><button type="button" id="holaAtras0">Atrás</button></div>
+    </div>
+    <div id="hola1" hidden>
+      <h3 id="holaRespuesta"></h3>
+      <p>Con dos datos te digo cuánto te queda.</p>
+      <label class="t" for="holaMoneda">¿Qué moneda usas?</label>
+      <select id="holaMoneda"></select>
+      <label class="t" for="holaIngreso">¿Cuánta plata te entra al mes?</label>
+      <input type="text" id="holaIngreso" class="plata" autocomplete="off" placeholder="0">
+      <p class="chico" style="margin-top:6px">Si cambia cada mes, pon un aproximado. Después lo corriges.</p>
+      <label class="t" for="holaLugar">¿Dónde la guardas? (si quieres)</label>
+      <input type="text" id="holaLugar" class="lugar" maxlength="30" autocomplete="off" placeholder="Tu banco, tu app o efectivo">
+      <div class="acciones"><button type="button" id="holaVolver">Atrás</button><button type="button" class="ok" id="holaSigue">Siguiente</button></div>
+    </div>
+    <div id="hola2" hidden>
+      <h3>¿Qué pagas sí o sí todos los meses?</h3>
+      <p>Lo anotas una vez y aparece solo cada mes. Deja en blanco lo que no pagues.</p>
+      <div id="holaFijos" style="margin-top:14px"></div>
+      <button type="button" class="pastilla" id="holaOtro">+ Agregar otro</button>
+      <div class="acciones"><button type="button" id="holaAtras">Atrás</button><button class="ok">Ver cuánto me queda</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dGasto">
+  <form id="fGasto" novalidate>
+    <h3 id="tGasto"></h3>
+    <label class="t" for="monto">¿Cuánto fue?</label>
+    <input type="text" id="monto" class="plata" autocomplete="off" placeholder="0">
+    <span class="t">¿En qué cajón va?</span>
+    <div id="opciones"></div>
+    <label class="t" for="nota">¿Qué fue? (si quieres)</label>
+    <input type="text" id="nota" maxlength="60" autocomplete="off">
+    <label class="check" id="lRepite"><input type="checkbox" id="repite"> Que aparezca solo cada mes</label>
+    <p class="error" id="eGasto" hidden></p>
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
+    <button type="button" class="borrar" id="borrar">Borrar este gasto</button>
+  </form>
+</dialog>
+
+<dialog id="dIngreso">
+  <form id="fIngreso" novalidate>
+    <h3>¿Cuánta plata te entra este mes?</h3>
+    <input type="text" id="ingreso" class="plata" aria-label="Plata que te entra" autocomplete="off" placeholder="0">
+    <label class="t" for="iLugar">¿Dónde guardas la plata del mes? (si quieres)</label>
+    <input type="text" id="iLugar" class="lugar" maxlength="30" autocomplete="off" placeholder="Tu banco, tu app o efectivo">
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dMeta">
+  <form id="fMeta" novalidate>
+    <h3 id="tMeta"></h3>
+    <label class="t" for="mNombre">¿Qué quieres lograr?</label>
+    <input type="text" id="mNombre" maxlength="40" autocomplete="off" placeholder="Un viaje, un curso, un computador">
+    <label class="t" for="mValor">¿Cuánto cuesta?</label>
+    <input type="text" id="mValor" class="plata" autocomplete="off" placeholder="0">
+    <label class="t" for="mFecha">¿Para qué mes lo quieres?</label>
+    <input type="month" id="mFecha">
+    <label class="t" for="mLugar">¿Dónde vas a guardar esta plata?</label>
+    <input type="text" id="mLugar" class="lugar" maxlength="30" autocomplete="off" placeholder="Tu banco, tu app o efectivo">
+    <label class="t" for="mBolsillo">¿Tiene un bolsillo o cuenta aparte? (si quieres)</label>
+    <input type="text" id="mBolsillo" maxlength="30" autocomplete="off" placeholder="Nombre del bolsillo">
+    <p class="chico" style="margin-top:6px">Solo el nombre, para acordarte. No escribas números de cuenta ni claves.</p>
+    <span class="t">Ponle una imagen</span>
+    <div class="chips" id="dibujos"></div>
+    <label class="pastilla" for="mFoto">Subir una foto</label>
+    <input type="file" id="mFoto" accept="image/*" hidden>
+    <span class="chico" id="fotoLista" hidden>Foto lista</span>
+    <p class="error" id="eMeta" hidden></p>
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
+    <button type="button" class="borrar" id="borrarMeta">Borrar este sueño</button>
+  </form>
+</dialog>
+
+<dialog id="dAbono">
+  <form id="fAbono" novalidate>
+    <h3 id="tAbono"></h3>
+    <p id="pAbono"></p>
+    <label class="t" for="abono">¿Cuánto vas a apartar?</label>
+    <input type="text" id="abono" class="plata" autocomplete="off" placeholder="0">
+    <p class="error" id="eAbono" hidden></p>
+    <div class="acciones"><button type="button" data-cerrar>Cerrar</button><button class="ok">Apartar</button></div>
+    <div id="listaAbonos"></div>
+    <button type="button" class="borrar" id="editarMeta" style="color:inherit">Cambiar este sueño</button>
+  </form>
+</dialog>
+
+<dialog id="dGrupo">
+  <form id="fGrupo" novalidate>
+    <h3 id="tGrupo"></h3>
+    <label class="t" for="gNombre">¿Cómo se llama?</label>
+    <input type="text" id="gNombre" maxlength="40" autocomplete="off" placeholder="La casa, viaje a la playa">
+    <span class="t">¿Quiénes comparten los gastos?</span>
+    <div id="gPersonas"></div>
+    <button type="button" class="pastilla" id="gOtra">+ Agregar persona</button>
+    <p class="error" id="eGrupo" hidden></p>
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
+    <button type="button" class="borrar" id="borrarGrupo">Borrar este grupo</button>
+  </form>
+</dialog>
+
+<dialog id="dComp">
+  <form id="fComp" novalidate>
+    <h3 id="tComp"></h3>
+    <label class="t" for="cNota">¿Qué pagaron?</label>
+    <input type="text" id="cNota" maxlength="60" autocomplete="off" placeholder="Mercado, gasolina, cena">
+    <label class="t" for="cMonto">¿Cuánto costó?</label>
+    <input type="text" id="cMonto" class="plata" autocomplete="off" placeholder="0">
+    <span class="t">¿Quién lo pagó?</span>
+    <div class="chips" id="cPago"></div>
+    <span class="t">¿Entre quiénes se divide?</span>
+    <div class="chips" id="cEntre"></div>
+    <p class="error" id="eComp" hidden></p>
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Guardar</button></div>
+    <button type="button" class="borrar" id="borrarComp">Borrar</button>
+  </form>
+</dialog>
+
+<dialog id="dSegura">
+  <h3>Puedes confiar en Monedín</h3>
+  <ul class="lista-si">
+    <li><b>No descarga archivos raros.</b> Es una página web que tu propio navegador guarda con su ícono.</li>
+    <li><b>No te pide claves,</b> ni tarjeta, ni correo, ni tu número. Nadie puede sacar plata desde aquí.</li>
+    <li><b>No entra a tus cosas:</b> ni contactos, ni mensajes, ni ubicación. Solo ve la foto que tú escojas para un sueño.</li>
+    <li><b>Lo que anotas se queda en tu celular.</b> Sale solo si tú lo envías o guardas una copia.</li>
+    <li><b>La quitas cuando quieras,</b> como cualquier app.</li>
+  </ul>
+  <p>Y si alguien te pide claves del banco a nombre de Monedín, no se las des: no soy yo.</p>
+  <div class="acciones"><button class="ok" data-cerrar>Entendido</button></div>
+</dialog>
+
+<dialog id="dTraer">
+  <form id="fTraer" novalidate>
+    <h3>Traer cuentas que te enviaron</h3>
+    <p>Copia el mensaje que te mandaron y pégalo aquí completo.</p>
+    <textarea id="tTraer" aria-label="Mensaje que te enviaron" style="margin-top:12px"></textarea>
+    <p class="error" id="eTraer" hidden></p>
+    <div class="acciones"><button type="button" data-cerrar>Cancelar</button><button class="ok">Ver cuentas</button></div>
+  </form>
+</dialog>
+
+<dialog id="dRecibir">
+  <img src="monedin.svg" alt="" width="70" height="68" style="display:block;margin-bottom:8px">
+  <h3 id="tRecibir"></h3>
+  <div id="pRecibir"></div>
+  <div id="iphoneRecibir" hidden><p class="chico" style="margin-top:12px"><b>¿Ya tienes a Monedín en tu pantalla?</b> Copia las cuentas, abre su ícono y en Compartidos toca "Traer cuentas que me enviaron".</p><button type="button" class="pastilla" id="copiarRecibir">Copiar las cuentas</button></div>
+  <div class="acciones"><button data-cerrar>Ahora no</button><button class="ok" id="siRecibir">Agregar</button></div>
+</dialog>
+
+<dialog id="dInstalar">
+  <h3>Pon a Monedín en tu celular</h3>
+  <p id="iTexto"></p>
+  <ol class="pasos" id="iPasos"></ol>
+  <button class="pastilla" id="iCopiar">Copiar el enlace</button>
+  <div class="acciones"><button class="ok" data-cerrar>Entendido</button></div>
+</dialog>
+
+<dialog id="dMensaje">
+  <img src="monedin.svg" alt="" width="70" height="68" style="display:block;margin-bottom:8px"><h3 id="tMensaje"></h3>
+  <div class="acciones"><button id="noMensaje">Cancelar</button><button class="ok" id="siMensaje"></button></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
