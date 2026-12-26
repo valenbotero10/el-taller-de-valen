@@ -105,17 +105,29 @@ function guardar() {
   catch { mensaje("No pude guardar. Puede que estés en modo privado o que haya demasiadas fotos."); return false; }
 }
 
-// Al empezar un mes, copia lo que entra y los gastos marcados "cada mes".
-function ponerAlDia() {
-  const hoy = mesDe(new Date());
-  if (!datos.hasta) datos.hasta = hoy;
-  if (datos.hasta >= hoy) return;
-  while (datos.hasta < hoy) {
+// Al llegar a un mes, o al mirar uno que viene, copia lo que entra y los gastos marcados "cada mes".
+function ponerAlDia(mes = mesDe(new Date())) {
+  if (!datos.hasta) datos.hasta = mesDe(new Date());
+  if (datos.hasta >= mes) return;
+  while (datos.hasta < mes) {
     const antes = datos.hasta, m = datos.hasta = mesMas(antes, 1);
     if (!(m in datos.ingresos) && antes in datos.ingresos) datos.ingresos[m] = datos.ingresos[antes];
-    for (const f of datos.fijos) datos.gastos.push({ id: nuevoId(), monto: f.monto, cajon: f.cajon, nota: f.nota, apunte: f.apunte, enlace: f.enlace, pagado: false, fecha: m + "-01", fijo: f.id });
+    for (const f of datos.fijos) copiarFijo(f, m);
   }
   guardar();
+}
+// Si la persona ya lo había escrito a mano en ese mes, no lo repite.
+function copiarFijo(f, m) {
+  const igual = t => t.trim().toLowerCase(), ya = datos.gastos.find(g => g.fecha.startsWith(m) && (g.fijo === f.id || (!g.fijo && f.nota && g.cajon === f.cajon && igual(g.nota) === igual(f.nota))));
+  if (ya) ya.fijo = f.id;
+  else datos.gastos.push({ id: nuevoId(), monto: f.monto, cajon: f.cajon, nota: f.nota, apunte: f.apunte, enlace: f.enlace, pagado: false, fecha: m + "-01", fijo: f.id });
+}
+// Los meses que vienen y ya están preparados siguen el cambio. Lo que ya se pagó no se toca.
+const siguientes = (id, mes) => datos.gastos.filter(g => g.fijo === id && g.fecha.slice(0, 7) > mes && !g.pagado);
+function quitarFijo(id, mes) {
+  const fuera = siguientes(id, mes);
+  datos.gastos = datos.gastos.filter(g => !fuera.includes(g));
+  datos.fijos = datos.fijos.filter(f => f.id !== id);
 }
 
 /* ---------- Plata ---------- */
@@ -208,7 +220,7 @@ function decirMes({ mes, gastos, ingreso, queda, mayor }) {
   if (dano) return "No pude leer lo que tenías guardado. Si tienes una copia, tráela abajo.";
   const cajon = mayor ? CAJONES[mayor][0].toLowerCase() : "";
   if (mes < este) return cajon ? "Ese mes, donde más se te fue la plata: " + cajon + "." : gastos.length ? "Ese mes ya pasó. Aquí te guardé tus gastos." : "De ese mes no tengo nada anotado.";
-  if (mes > este) return "Ese mes todavía no llega. ¡Vamos paso a paso!";
+  if (mes > este) return gastos.some(g => g.fijo) ? "Ese mes todavía no llega, pero ya te dejé listos tus gastos fijos. Si alguno cambia, tócalo." : "Ese mes todavía no llega. ¡Vamos paso a paso!";
   if (!ingreso) return "Cuéntame cuánta plata te entra y te digo cuánto puedes gastar. ¿Dudas? Toca Ayuda, arriba.";
   if (queda < 0) return "Este mes se fue más plata de la que entró. Tranquilidad, lo miramos juntos." + (cajon ? " Donde más se te va: " + cajon + "." : "");
   const mios = gastos.filter(g => !(g.fijo && g.fecha.endsWith("-01")));
@@ -357,7 +369,7 @@ function abrirGasto(g) {
   $("nota").value = g ? g.nota : "";
   marcar(g ? g.cajon : null);
   $("repite").checked = !!g?.fijo;
-  $("lRepite").hidden = mesDe(ver) !== mesDe(new Date());
+  $("lRepite").hidden = mesDe(ver) < mesDe(new Date());
   $("borrar").hidden = !g;
   $("apunte").value = g?.apunte || ""; $("gEnlace").value = g?.enlace || "";
   marcarPago(!g || !seSigue(g) || !debe(g)); verPagado();
@@ -377,28 +389,40 @@ $("fGasto").onsubmit = e => {
   const g = editando || { id: nuevoId(), fecha: esHoy ? diaDe(hoy) : mesDe(ver) + "-01", fijo: null };
   const extra = { apunte: $("apunte").value.trim(), enlace: enlaceSeguro($("gEnlace").value) };
   Object.assign(g, { monto, cajon, nota: $("nota").value.trim(), ...extra, pagado: $("vPagado").hidden || yaPago });
-  if (esHoy) {
-    const f = datos.fijos.find(x => x.id === g.fijo);
-    if (!$("repite").checked) { datos.fijos = datos.fijos.filter(x => x !== f); g.fijo = null; }
-    else if (f) Object.assign(f, { monto, cajon, nota: g.nota, ...extra });
-    else { g.fijo = nuevoId(); datos.fijos.push({ id: g.fijo, monto, cajon, nota: g.nota, ...extra }); }
-  }
   if (!editando) datos.gastos.push(g);
+  const mes = mesDe(ver);
+  if (mes >= mesDe(hoy)) {
+    const f = datos.fijos.find(x => x.id === g.fijo), nuevo = { monto, cajon, nota: g.nota, ...extra };
+    if (!$("repite").checked) { if (g.fijo) quitarFijo(g.fijo, mes); g.fijo = null; }
+    else if (f) { Object.assign(f, nuevo); for (const x of siguientes(f.id, mes)) Object.assign(x, nuevo); }
+    else {
+      const otro = { id: g.fijo = nuevoId(), ...nuevo };
+      datos.fijos.push(otro);
+      for (let m = mesMas(mes, 1); m <= datos.hasta; m = mesMas(m, 1)) copiarFijo(otro, m);
+    }
+  }
   $("dGasto").close(); guardar(); pintar();
 };
 $("borrar").onclick = () => {
-  const g = editando, repite = g.fijo && mesDe(ver) === mesDe(new Date()) && datos.fijos.some(f => f.id === g.fijo);
-  mensaje(repite ? "¿Borrar este gasto? Tampoco volverá a aparecer los próximos meses." : "¿Borrar este gasto?", "Sí, borrar", () => {
+  const g = editando, repite = g.fijo && mesDe(ver) >= mesDe(new Date()) && datos.fijos.some(f => f.id === g.fijo);
+  mensaje(repite ? "¿Borrar este gasto? Tampoco aparecerá en los meses que siguen." : "¿Borrar este gasto?", "Sí, borrar", () => {
     datos.gastos = datos.gastos.filter(x => x !== g);
-    if (repite) datos.fijos = datos.fijos.filter(f => f.id !== g.fijo);
+    if (repite) quitarFijo(g.fijo, mesDe(ver));
     $("dGasto").close(); guardar(); pintar();
   });
 };
 
+// Si cambia lo que entra, los meses que vienen y tenían el mismo valor también cambian.
+function cambiarIngreso(mes, valor) {
+  const antes = datos.ingresos[mes];
+  datos.ingresos[mes] = valor;
+  if (mes < mesDe(new Date())) return;
+  for (let m = mesMas(mes, 1); m <= datos.hasta && datos.ingresos[m] === antes; m = mesMas(m, 1)) datos.ingresos[m] = valor;
+}
 $("btnIngreso").onclick = () => { const v = datos.ingresos[mesDe(ver)]; $("ingreso").value = v ? numero(v) : ""; $("iLugar").value = datos.lugar; sugerir(); $("dIngreso").showModal(); };
-$("fIngreso").onsubmit = e => { e.preventDefault(); datos.ingresos[mesDe(ver)] = aNumero($("ingreso").value); datos.lugar = $("iLugar").value.trim(); $("dIngreso").close(); guardar(); pintar(); };
+$("fIngreso").onsubmit = e => { e.preventDefault(); cambiarIngreso(mesDe(ver), aNumero($("ingreso").value)); datos.lugar = $("iLugar").value.trim(); $("dIngreso").close(); guardar(); pintar(); };
 $("antes").onclick = () => { ver.setMonth(ver.getMonth() - 1); pintar(); };
-$("despues").onclick = () => { ver.setMonth(ver.getMonth() + 1); pintar(); };
+$("despues").onclick = () => { ver.setMonth(ver.getMonth() + 1); ponerAlDia(mesDe(ver)); pintar(); };
 
 /* ---------- Bienvenida ---------- */
 function filaFijo(nombre) {
@@ -808,6 +832,7 @@ const GUIA = [
   ["mes", "Saber en qué cajón va", ["*Gastos fijos:* lo que pagas sí o sí, como el arriendo o el internet.", "*Gastos que se repiten:* domicilios, transporte, mercado, suscripciones.", "*Gastos de la nada:* lo que no esperabas, como un regalo o el médico."], "Si dudas, elige el que más se parezca. Después lo puedes cambiar."],
   ["mes", "Saber cuánto puedo gastar", ["Toca *Anotar lo que me entra* y escribe tu plata del mes.", "Mira *Te queda este mes*: es lo que entró menos lo que gastaste y apartaste.", "Mira *Puedes gastar al día*: te cuida lo de tus sueños."], ""],
   ["mes", "Marcar lo que ya pagué", ["Busca la lista *¿Ya lo pagaste?*. Ahí salen tus gastos fijos.", "Cuando pagues uno, toca *Pendiente* y cambia a *Pagado*.", "Cada mes empiezan de nuevo en Pendiente."], ""],
+  ["mes", "Ver los meses que vienen", ["Toca la flecha *›* al lado del mes.", "Tus gastos fijos ya están ahí, sin escribirlos otra vez.", "Si uno cambia de precio, tócalo y corrígelo. El cambio sigue de ese mes en adelante."], "El arriendo sube en febrero. Pasas a febrero, lo corriges y marzo ya sale con el precio nuevo."],
   ["mes", "Guardar notas y el enlace para pagar", ["Toca el nombre del gasto y luego *Corregir o ponerle notas*.", "Escribe la referencia, qué día vence o el enlace para pagar.", "Toca *Guardar*. Queda ahí para los otros meses."], "De una tarjeta, anota solo los últimos 4 números."],
   ["mes", "Corregir o borrar un gasto", ["Búscalo en *Tus gastos* y tócalo.", "Si sale el botón de *Corregir*, tócalo.", "Cambia lo que quieras, o baja y toca *Borrar este gasto*."], ""],
   ["metas", "Crear un sueño y ahorrar", ["En *Mis sueños*, toca *+ Nuevo sueño*.", "Escribe qué quieres, cuánto cuesta y para qué mes. Ponle una foto.", "Cuando ahorres, toca tu sueño, escribe cuánto y toca *Apartar*."], "La foto se va llenando de color. Yo no guardo tu plata: guárdala en tu banco o donde prefieras.", ["Crear mi primer sueño", () => { ir("metas"); abrirMeta(); }]],

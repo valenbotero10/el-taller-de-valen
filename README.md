@@ -18,7 +18,7 @@ Yo pruebo, me enredo, lo vuelvo a intentar... y cuando funciona, **lo dejo aquí
 
 | Herramienta | Para qué te sirve | Estado |
 |---|---|---|
-| [Monedín, tu amigo para cuidar la plata](monedin/) | Saber en qué se te va la plata, ahorrar para tus sueños y llevar gastos compartidos | 🧪 En prueba |
+| [Monedín, tu amigo para cuidar la plata](monedin/) | Saber en qué se te va la plata, ahorrar para tus sueños y llevar gastos compartidos | ✅ Lista |
 
 Cada herramienta tiene **su propia carpeta**, con instrucciones paso a paso.
 
