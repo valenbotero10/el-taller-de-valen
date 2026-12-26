@@ -40,7 +40,7 @@ La primera vez te saluda, te pregunta cómo vas, cuánta plata te entra al mes y
    - **Gastos que se repiten:** suscripciones, domicilios, transporte.
    - **Gastos de la nada:** un regalo, un arreglo, el médico.
 2. Si marcas **Que aparezca solo cada mes**, no lo tienes que volver a escribir.
-3. Mira arriba cuánto te queda y cuánto puedes gastar al día. El cajón resaltado es el que más se está llevando.
+3. Mira arriba cuánto te queda y cuánto puedes gastar al día. Si tienes sueños anotados, la app primero cuida lo que te falta apartar este mes. El cajón resaltado es el que más se está llevando.
 4. ¿Te equivocaste? Toca el gasto en la lista para corregirlo o borrarlo.
 
 ### Mis sueños

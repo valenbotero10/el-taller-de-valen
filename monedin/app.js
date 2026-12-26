@@ -220,8 +220,12 @@ function pintarMes() {
   $("saldo").classList.toggle("rojo", ingreso > 0 && queda < 0);
 
   const faltan = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate() - hoy.getDate() + 1;
+  const reserva = mes === mesDe(hoy) ? datos.metas.reduce((s, m) => s + porApartar(m), 0) : 0, libre = queda - reserva;
+  $("reserva").textContent = plata(reserva);
+  $("filaReserva").hidden = !(ingreso && reserva >= .5 / 10 ** mon()[3]);
   $("dia").hidden = !(ingreso && queda > 0 && mes === mesDe(hoy));
-  $("dia").textContent = faltan === 1 ? "Hoy es el último día: puedes gastar " + plata(queda) : "Puedes gastar " + plata(queda / faltan) + " al día hasta fin de mes";
+  $("dia").textContent = libre <= 0 ? "Lo que te queda es para tus sueños. Si gastas de ahí, tardan un poquito más."
+    : (faltan === 1 ? "Hoy es el último día: puedes gastar " + plata(libre) : "Puedes gastar " + plata(libre / faltan) + " al día hasta fin de mes") + (reserva ? ", sin tocar tus sueños" : "");
 
   const sumas = Object.keys(CAJONES).map(k => [k, sumar(gastos.filter(g => g.cajon === k))]);
   const max = Math.max(...sumas.map(s => s[1])), mayores = sumas.filter(s => s[1] === max);
@@ -345,8 +349,11 @@ $("fHola").onsubmit = e => {
 /* ---------- Mis sueños ---------- */
 let meta = null, foto = null, dibujo = null;
 const llevas = m => sumar(m.abonos);
-// Lo que falta, repartido entre este mes y el mes de la meta.
-const cuota = m => Math.max(0, m.valor - llevas(m)) / Math.max(1, mesesEntre(mesDe(new Date()), m.fecha) + 1);
+const esteMes = m => sumar(m.abonos.filter(a => a.fecha.startsWith(mesDe(new Date()))));
+// Lo que faltaba al empezar el mes, repartido entre este mes y el mes de la meta.
+const cuota = m => Math.max(0, m.valor - llevas(m) + esteMes(m)) / Math.max(1, mesesEntre(mesDe(new Date()), m.fecha) + 1);
+// Lo que todavía falta apartar este mes. Los sueños con la fecha vencida no cuentan hasta que la cambien.
+const porApartar = m => m.fecha < mesDe(new Date()) ? 0 : Math.max(0, Math.min(cuota(m) - esteMes(m), m.valor - llevas(m)));
 
 function pintarMetas() {
   $("dMetas").textContent = decirMetas();
@@ -424,7 +431,7 @@ function abrirAbono(m) {
   const falta = Math.max(0, m.valor - llevas(m));
   $("tAbono").textContent = m.nombre;
   $("pAbono").textContent = falta ? "Te faltan " + plata(falta) + ". " + (m.lugar ? "Guárdalo en: " + dondeEsta(m) + ". " : "") + "Lo que apartes se resta de lo que te queda en el mes." : "¡Ya juntaste todo!";
-  $("abono").value = falta ? numero(Math.min(cuota(m), falta)) : "";
+  $("abono").value = falta ? numero(Math.min(porApartar(m) || cuota(m), falta)) : "";
   error("eAbono");
   $("listaAbonos").replaceChildren(...(m.abonos.length ? [h("span", { className: "t" }, "Lo que has apartado (toca para borrar)")] : []),
     ...[...m.abonos].reverse().map(a => h("button", { type: "button", className: "gasto", onclick: () => mensaje("¿Borrar este ahorro de " + plata(a.monto) + "?", "Sí, borrar", () => { m.abonos = m.abonos.filter(x => x !== a); guardar(); pintar(); $("dAbono").close(); }) },
