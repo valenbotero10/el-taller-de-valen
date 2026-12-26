@@ -859,7 +859,7 @@ const instalada = matchMedia("(display-mode: standalone)").matches || navigator.
 const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 // Dibujos de los botones que la persona tiene que buscar.
 const BOTONES = {
-  mas: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  rayitas: '<path d="M5 7h14M5 12h14M5 17h9"/>',
   puntos: '<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',
   compartir: '<path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.5 12 3l3.5 3.5"/>',
   sumar: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
@@ -878,7 +878,7 @@ function instalar() {
   const salir = [["copiar", "Toca *Copiar el enlace*, aquí abajo."], ["brujula", "Abre *" + nav + "*."], ["pegar", "Pega el enlace arriba y entra."]];
   const [t, pasos] = enRed ? ["Desde Instagram o TikTok no se puede instalar. Primero ábrela en " + nav + ":", salir]
     : otro ? ["En iPhone es más fácil con Safari, el de la brújula azul:", salir]
-    : esIphone ? ["Son 4 toques. Cierra este mensaje y busca estos botones en tu pantalla:", [["mas", "Toca los *tres puntitos*."], ["compartir", "Toca *Compartir*."], ["sumar", "Baja y toca *Agregar a inicio*."], ["listo", "Toca *Agregar*. ¡Listo!"]]]
+    : esIphone ? ["Son 4 toques. Cierra este mensaje y busca estos botones en tu pantalla:", [["rayitas", "Toca las *rayitas*, al lado de la dirección."], ["compartir", "Toca *Compartir*."], ["sumar", "Baja y toca *Agregar a inicio*."], ["listo", "Toca *Agregar*. ¡Listo!"]]]
     : /Android/.test(ua) ? ["Son 3 toques. Cierra este mensaje y busca estos botones en tu pantalla:", [["puntos", "Toca los *tres puntitos*, arriba."], ["sumar", "Toca *Agregar a pantalla de inicio*."], ["listo", "Toca *Instalar*. ¡Listo!"]]]
     : ["Monedín está pensada para el celular:", [["copiar", "Toca *Copiar el enlace*, aquí abajo."], ["pegar", "Mándatelo y ábrelo en tu celular."]]];
   $("iTexto").textContent = t; $("iAyuda").hidden = !(esIphone && !enRed && !otro);

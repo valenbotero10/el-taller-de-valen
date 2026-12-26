@@ -21,7 +21,7 @@ No tienes que buscarla en la App Store ni en Google Play. Abre el enlace y toca 
 
 ### Si tienes iPhone
 1. Abre el enlace de arriba en **Safari**.
-2. Toca los **tres puntitos** y luego **Compartir**. Si no ves los puntitos, empieza por Compartir.
+2. Toca las **rayitas** que están al lado de la dirección y luego **Compartir**. Si no ves las rayitas, busca tres puntitos o el botón Compartir.
 3. Baja y toca **Agregar a inicio**.
 4. Si ves **Abrir como app web**, déjalo encendido. Toca **Agregar**.
 
