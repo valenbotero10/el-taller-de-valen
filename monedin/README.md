@@ -8,6 +8,8 @@ Monedín es tu amigo para cuidar la plata. Te habla, te anima y nunca te regaña
 
 **Abre la app aquí:** https://valenbotero10.github.io/el-taller-de-valen/monedin/
 
+**Guía con fotos, paso a paso:** https://valenbotero10.github.io/el-taller-de-valen/monedin/guia/
+
 ## Qué necesitas
 - Tu celular, iPhone o Android.
 - Internet la primera vez. Después abre sin internet.
