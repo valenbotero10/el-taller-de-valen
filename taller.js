@@ -2,6 +2,7 @@
 // Recuerda en el celular de la persona qué recurso escogió y si ya se registró. No guarda ni ve su nombre ni su correo.
 const RECURSOS = {
   monedin: { nombre: "Monedín", enlace: "monedin/guia/" },
+  whatsapp: { nombre: "la guía de WhatsApp", enlace: "whatsapp/" },
 };
 const guardar = (k, v) => { try { localStorage.setItem("taller-" + k, v); } catch {} };
 const leer = (k) => { try { return localStorage.getItem("taller-" + k); } catch { return null; } };

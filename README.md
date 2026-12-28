@@ -19,6 +19,7 @@ Yo pruebo, me enredo, lo vuelvo a intentar... y cuando funciona, **lo dejo aquí
 | Herramienta | Para qué te sirve | Estado |
 |---|---|---|
 | [Monedín, tu amigo para cuidar la plata](monedin/) | Saber en qué se te va la plata, ahorrar para tus sueños y llevar gastos compartidos | ✅ Lista |
+| [¿Cuánto te cuesta WhatsApp?](whatsapp/) | Saber si te toca pagar por tus mensajes en 2027 y calcular cuánto, según tu país | ✅ Lista |
 
 Cada herramienta tiene **su propia carpeta**, con instrucciones paso a paso.
 
