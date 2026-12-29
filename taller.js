@@ -48,3 +48,15 @@ if (seguir) {
     }
   }
 }
+
+// Botones para ver solo apps, guías o skills. Sin JavaScript no salen y se ve todo.
+const filtros = document.querySelector(".filtros");
+if (filtros) {
+  filtros.hidden = false;
+  filtros.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    for (const x of filtros.children) x.setAttribute("aria-pressed", x === b);
+    for (const li of document.querySelectorAll(".lista li")) li.hidden = b.dataset.ver && li.dataset.tipo !== b.dataset.ver;
+  });
+}
