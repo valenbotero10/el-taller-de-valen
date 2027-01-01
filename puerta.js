@@ -17,7 +17,7 @@
 #puerta a{color:#96533A;font-weight:700}#puerta small{display:block;margin-top:10px;font-size:12.5px;color:#6E5A50}`;
   const v = document.createElement("dialog");
   v.id = "puerta"; v.setAttribute("aria-labelledby", "puerta-titulo");
-  v.innerHTML = `<h2 id="puerta-titulo">Entra al Taller</h2><p>Déjame tus datos <b>una sola vez</b> y entra a todo.</p>
+  v.innerHTML = `<h2 id="puerta-titulo">Únete gratis a mi comunidad</h2><p>Suscríbete y usa <b>todos los recursos</b> que voy creando para ti, en tu día a día y en tu negocio.</p>
 <iframe title="El Taller de Valen" id="inline-${ID}" data-layout="{'id':'INLINE'}" data-form-name="El Taller de Valen" data-layout-iframe-id="inline-${ID}" data-form-id="${ID}" data-cookie-consent="true" data-cookie-consent-provider="auto" src="${CRM}/widget/form/${ID}?entrada=${encodeURIComponent(entrada)}"></iframe>
 <small>¿No te abre? <a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Escríbeme en Instagram</a> y te ayudo.</small>`;
   const guion = document.createElement("script"); guion.src = CRM + "/js/form_embed.js";
