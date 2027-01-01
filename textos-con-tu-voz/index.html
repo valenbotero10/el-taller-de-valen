@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Skill "Textos con tu voz", de Valentina Botero. © 2026 Valentina Botero. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://info.valentinabotero.com; frame-src https://info.valentinabotero.com; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Textos con tu voz: que no suenen a IA</title><meta name="description" content="Una skill gratis para que tu inteligencia artificial escriba como hablas tú.">
+<meta property="og:title" content="Que tus textos suenen a ti"><meta property="og:image" content="https://valenbotero10.github.io/el-taller-de-valen/textos-con-tu-voz/portada.jpg">
+<meta name="theme-color" content="#E6D3BA"><link rel="icon" href="../imagenes/pulpito.svg"><style>@font-face{font-family:Jakarta;src:url(../monedin/fonts/jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Titulo;src:url(../monedin/fonts/serif.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{color-scheme:light;--choco:#2B1A14;--crema:#F5EEE3;--terra:#C2603E;--arena:#C9A98B;--arenac:#E6D3BA;--rosa:#F0CFC8;--rojo:#9c3d1f;--clara:#FDFAF5;--verde:#25D366;--verdeo:#0B6B45;--verdec:#D5F0D6}
+*{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--crema);color:var(--choco);font:17px/1.55 Jakarta,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:var(--rojo)}:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.025em;text-wrap:balance}h2{font-size:clamp(34px,9.4vw,56px)}h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+em{font-family:Titulo,serif;font-weight:400;font-size:1.14em;letter-spacing:0;color:var(--terra)}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}section{padding:72px 0}.lead{font-size:19px;line-height:1.5;margin-top:16px;max-width:32em}p+p{margin-top:12px}
+.boton{display:inline-block;background:var(--choco);color:var(--crema);font:700 18px/1.2 Jakarta,sans-serif;text-decoration:none;text-align:center;padding:18px 30px;border-radius:60px;border:0;cursor:pointer}
+.hero{background:var(--arenac);position:relative;overflow:hidden}.hero .w{position:relative;padding-top:34px}
+.hero::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:var(--verdec);left:50%;margin-left:-250px;top:400px}
+.sello{display:inline-block;border:2px solid var(--terra);background:var(--crema);border-radius:40px;padding:7px 17px;font-weight:700;font-size:15px}
+.hero h1{font-size:clamp(50px,14.6vw,104px);line-height:.96;letter-spacing:-.045em;margin:20px 0 16px}.hero h1 em{color:var(--verdeo);letter-spacing:-.02em}
+.hero p{font-size:19px;line-height:1.45;max-width:23em}.hero .boton{margin-top:22px}.hero img{width:112%;max-width:none;margin:6px -6% -34px}.firma{font-size:15px!important;font-weight:600;margin-top:16px}
+.caso{display:grid;gap:14px;padding:34px 0;border-bottom:1.5px solid var(--arena)}.caso:last-child{border:0;padding-bottom:0}.caso img{width:min(270px,74%);margin:0 auto}
+.caso strong{display:block;font:italic 54px/1 Titulo,serif;color:var(--terra);margin-bottom:8px}.caso p{margin-top:6px}
+.oscuro{background:var(--choco);color:var(--crema)}.oscuro em{color:var(--arenac)}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px;margin-top:38px}.tipos img{width:112px;height:112px;object-fit:contain;margin-bottom:12px}.tipos p{font-size:16px;line-height:1.4;margin-top:5px;color:#E9DCCB}
+.mil{background:var(--verde);position:relative;overflow:hidden}.mil .n{font-weight:800;font-size:clamp(104px,33vw,250px);line-height:.86;letter-spacing:-.07em;color:var(--choco);margin-left:-.05em}.mil h2{margin-top:14px;font-size:clamp(28px,7.6vw,44px)}
+.calc{background:var(--arenac);scroll-margin-top:0}.panel{margin-top:28px;display:grid;gap:26px}
+.pais span,.campo b{display:block;font-weight:700}.pais small,.campo small{display:block;font-size:14.5px;line-height:1.35}
+.pais select{width:100%;margin-top:10px;font:700 21px/1.2 Jakarta,sans-serif;color:var(--choco);background:var(--clara);border:0;border-radius:18px;padding:18px 48px 18px 20px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2603E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:24px}
+.pais p{margin-top:12px;font-weight:600}
+.campo{display:grid;grid-template-columns:54px 1fr 112px;gap:12px;align-items:center;padding:13px 0;border-bottom:1.5px solid var(--arena)}.campo img{width:54px;height:54px;object-fit:contain}
+.campo input{width:100%;font:800 21px/1.2 Jakarta,sans-serif;color:var(--choco);text-align:right;background:var(--clara);border:0;border-radius:14px;padding:14px 13px}
+.res{background:var(--choco);color:var(--crema);border-radius:34px;padding:26px 22px 28px;align-self:start}
+.meses{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#453029;border-radius:40px;padding:4px}.meses button{font:700 14.5px/1 Jakarta,sans-serif;color:var(--crema);background:none;border:0;border-radius:40px;padding:13px 2px;cursor:pointer}.meses button[aria-pressed=true]{background:var(--crema);color:var(--choco)}
+.res .que{margin-top:24px;color:var(--arenac)}#mes{display:block;font-size:clamp(46px,14vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.045em;overflow-wrap:anywhere;margin-top:2px}
+#frase{margin-top:8px;font-weight:600}#endolares{font-size:15px;color:var(--arenac);margin-top:6px}
+.barras{margin-top:24px;display:grid;gap:14px}.barras div{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:10px}.barras i{display:block;height:16px;border-radius:20px;background:#453029;overflow:hidden;margin-top:6px}.barras i::after{content:"";display:block;height:100%;width:var(--v,0%);background:var(--b);border-radius:20px;transition:width .35s}
+.tabla{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}.tabla th,.tabla td{text-align:right;padding:10px 2px;border-bottom:1px solid var(--arena);overflow-wrap:anywhere}.tabla th:first-child,.tabla td:first-child{text-align:left}
+details{border-bottom:1.5px solid var(--arena)}summary{font-weight:700;font-size:18px;line-height:1.35;padding:19px 34px 19px 0;cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:13px;font:400 30px/1 Jakarta,sans-serif;color:var(--terra)}details[open] summary::after{content:"–"}details>:last-child{padding-bottom:20px}
+.nota{font-size:14.5px;line-height:1.5}
+.par{display:grid;gap:20px;align-items:center}.par img{width:min(400px,96%);margin:0 auto}.ojo{border-left:4px solid var(--terra);padding-left:16px;margin-top:20px!important;font-weight:600}
+.terra{background:var(--terra);color:#fff}.terra em{color:var(--arenac)}.terra p,.terra li{font-size:18.5px;font-weight:600}.terra ol{padding-left:26px;margin:16px 0}.terra li{margin-bottom:9px}
+.reglas{list-style:none;padding:0;margin-top:22px}.reglas li{display:grid;grid-template-columns:62px 1fr;gap:6px;padding:20px 0;border-bottom:1.5px solid var(--arena)}.reglas li:last-child{border:0}.reglas i{font:italic 66px/.8 Titulo,serif;color:var(--terra)}.reglas p{margin-top:5px}
+.carta{background:#E3FBDD;border-radius:6px 34px 34px 34px;padding:26px 24px;margin:26px 0 20px;font-size:18px}.carta p+p{margin-top:10px}
+.fin{background:var(--choco);color:var(--crema);text-align:center}.fin em{color:var(--arenac)}.fin a:not(.boton){color:var(--crema);font-weight:700}.fin .foto{width:190px;height:190px;border-radius:54% 46% 48% 52%/50% 54% 46% 50%;border:5px solid var(--crema);margin:0 auto 26px}.fin p{max-width:27em;margin-left:auto;margin-right:auto}.fin .boton{background:var(--terra);color:#fff;margin:24px 0 8px}
+footer{background:var(--choco);color:var(--arenac);font-size:14px;text-align:center;padding:0 20px 34px}
+@media(max-width:350px){.campo{grid-template-columns:40px 1fr 98px;gap:9px}.campo img{width:40px;height:40px}.tipos img{width:92px;height:92px}}
+@media(min-width:820px){section{padding:110px 0}.hero .w{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding-top:30px;min-height:660px}.hero::before{left:auto;right:-60px;margin:0;top:60px;width:700px;height:700px}.hero img{width:108%;margin:0 -8% 0 0}.casos{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.caso{border:0;align-content:start}.caso img{width:auto;height:270px;object-fit:contain}.tipos{grid-template-columns:repeat(4,1fr)}.panel{grid-template-columns:1fr 1fr;gap:56px}.par{grid-template-columns:1fr 1fr;gap:60px}.par.inv img{order:2}.par img{width:100%;max-width:480px}.res{padding:34px;position:sticky;top:24px}.reglas{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}.reglas li:nth-last-child(2){border:0}.estrecho{max-width:760px}}
+
+section{padding:56px 0}.caja{background:var(--clara);border-radius:28px;padding:24px 22px}
+.treinta{list-style:none;padding:0;margin-top:18px;counter-reset:t}.treinta li{counter-increment:t;display:grid;grid-template-columns:44px 1fr;padding:13px 0;border-bottom:1.5px solid var(--arena)}.treinta li:last-child{border:0}.treinta li::before{content:counter(t);font:italic 34px/.9 Titulo,serif;color:var(--terra)}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.indice a{background:var(--arenac);color:var(--choco);text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:40px}
+.regla{display:grid;gap:14px;padding:38px 0;border-bottom:1.5px solid var(--arena)}.regla:last-child{border:0;padding-bottom:0}.regla>img{width:min(230px,66%);height:180px;object-fit:contain;margin:0 auto}.regla h3{font-size:25px}.regla h3 i{font:italic 1.5em/1 Titulo,serif;color:var(--terra);margin-right:8px}.regla p{margin-top:8px}
+.ab{display:grid;gap:10px;margin-top:14px}.ab div{border-radius:18px;padding:14px 16px;font-size:16px}.ab b{display:block;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase}.no{background:var(--rosa)}.no b{color:var(--rojo)}.si{background:var(--verdec)}.si b{color:var(--verdeo)}
+.pasos{padding-left:22px;margin-top:18px}.pasos li{padding:9px 0 9px 6px;font-weight:600}.pasos li::marker{color:var(--terra);font-weight:800}
+.tabla.q td,.tabla.q th{padding:12px 5px;vertical-align:top;text-align:left;overflow-wrap:normal;font-size:14.5px;line-height:1.35}
+@media(min-width:820px){section{padding:84px 0}.regla{grid-template-columns:280px 1fr;gap:44px;align-items:center}.ab{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barras i::after{transition:none}}.hero{background:var(--arenac)}.hero::before{background:var(--rosa)}.hero img{width:100%;margin:18px 0 0;border-radius:28px 28px 0 0}
+.estrecho{max-width:720px}#texto{white-space:pre-wrap;font:500 14.5px/1.5 Jakarta,sans-serif;background:var(--clara);border-radius:20px;padding:20px;max-height:300px;overflow:auto;margin:16px 0}
+.dentro{list-style:none;padding:0;margin-top:14px}.dentro li{padding:10px 0;border-bottom:1.5px solid var(--arena)}.caja h3{margin-bottom:6px}.caja+.caja{margin-top:18px}@media(min-width:820px){.hero img{border-radius:28px;margin:0}}</style></head><body>
+<header class="hero"><div class="w"><div><span class="sello">Skill gratis</span><h1>Que suene a <em>ti</em></h1><p>Enséñale a tu inteligencia artificial cómo hablas, para que tus publicaciones, correos y mensajes no suenen a robot.</p><a class="boton" href="#instalar">Ponerla en mi IA</a><p class="firma">Hecha por Valentina Botero</p></div><img src="portada.jpg" width="1200" height="900" alt="Dos notas: un texto que suena a robot y el mismo texto con voz de persona"></div></header>
+<section><div class="w estrecho"><h2>En 30 <em>segundos</em></h2><ol class="treinta"><li>Una skill es una receta: se la das a tu IA una vez y la usa cuando escribes.</li><li>Esta le quita las frases de relleno que delatan a un robot.</li><li>Aprende tu voz con textos tuyos de verdad.</li><li>No inventa precios, resultados ni testimonios.</li><li>Es gratis. Solo son dos archivos de texto.</li></ol><nav class="indice" aria-label="Índice"><a href="#ejemplo">Antes y después</a><a href="#instalar">Instalarla</a><a href="#reglas">4 reglas</a><a href="#dudas">Dudas</a></nav></div></section>
+<section style="padding-bottom:0"><div class="w estrecho"><div class="caja"><ul class="dentro"><li><b>Consigues:</b> textos que suenan como hablas.</li><li><b>Para quién:</b> si tienes un negocio y escribes con ayuda de una IA.</li><li><b>Necesitas:</b> una IA y 2 o 3 textos tuyos.</li><li><b>Toma:</b> unos 10 minutos (es un cálculo, no lo he cronometrado).</li></ul></div></div></section>
+<section id="ejemplo" class="oscuro"><div class="w estrecho"><h2>Antes y <em>después</em></h2><p class="lead">Ejemplo inventado de una panadería.</p><div class="ab" style="color:var(--choco)"><div class="no"><b>Así no</b>"En el mundo actual, es fundamental destacar que nuestra panadería no solo vende pan, sino que crea experiencias que transformarán tus mañanas."</div><div class="si" style="background:#E3FBDD"><b>Así sí</b>"El pan de queso sale a las 6. Se acaba temprano, así que si quieres, escríbenos y te lo apartamos."</div></div><p class="lead">La hora y el pan los puso la persona. La skill los dice claro y quita lo demás.</p></div></section>
+<section id="instalar"><div class="w estrecho"><h2>Ponla en tu <em>IA</em></h2>
+<div class="caja"><h3>Si usas Claude (en el computador)</h3><ol class="pasos"><li>Toca <a href="textos-con-tu-voz.zip" download>descargar la skill</a>. No la descomprimas.</li><li>En claude.ai, entra a Configuración (Settings), Capacidades (Capabilities), y enciende "Code execution and file creation" (o "Create and edit files").</li><li>Entra a Personalizar (Customize), Skills, toca "+" y escoge "Upload a skill". Si no ves Personalizar, búscalo en "Plugins".</li><li>Sube el archivo y enciende la skill.</li><li>Abre un chat y escribe: <b>"Usa textos con tu voz. Aprende cómo escribo."</b></li></ol><p style="margin-top:16px"><a class="boton" href="textos-con-tu-voz.zip" download>Descargar la skill</a></p></div>
+<div class="caja"><h3>Si usas otra IA, o estás en el celular</h3><p>Copia este texto, pégalo en un chat nuevo y dile: "Sigue estas instrucciones. Aprende cómo escribo."</p><pre id="texto"># Textos con tu voz
+
+Ayuda a la persona a escribir como ella habla. Contesta en su idioma y con palabras sencillas.
+
+## La primera vez: aprende su voz
+
+Si no tienes su ficha de voz (ni en esta conversación ni en un archivo), pídele, de a una cosa por vez:
+
+1. Dos o tres textos que haya escrito o dicho de verdad (un mensaje a un cliente, un audio pasado a texto, una publicación). Que borre antes nombres, teléfonos y datos de otras personas.
+2. A quién le escribe y si trata de tú o de usted.
+3. Palabras que usa mucho y palabras que no soporta.
+
+Con eso arma una ficha corta llamada **Mi voz**: trato, largo de sus frases, palabras que usa, palabras que evita, cómo saluda, cómo se despide y dos frases suyas copiadas tal cual. Muéstrasela, corrige lo que diga y pídele que la guarde (en un documento, o en los archivos de un Proyecto) para pegarla la próxima vez. No digas que la vas a recordar sola.
+
+Si no quiere dar textos, escribe sencillo y dile que sonará más a ella cuando te dé ejemplos.
+
+## Quién gana si algo choca
+
+1. Lo que la persona dijo o escribió. Sus palabras no se corrigen para que suenen &quot;mejor&quot;.
+2. Su ficha Mi voz.
+3. Las reglas de abajo.
+
+## Reglas
+
+1. Empieza por la idea o el dato.
+2. Sin relleno: &quot;en el mundo actual&quot;, &quot;es importante destacar&quot;, &quot;sin duda&quot;.
+3. Sin &quot;no es X, es Y&quot; ni &quot;no solo X, sino Y&quot; por costumbre.
+4. Verbos concretos. Evita potenciar, impulsar, desbloquear, optimizar.
+5. Di quién hace qué.
+6. Cambia el largo de las frases y no agrupes todo de a tres.
+7. Sin guiones largos ni frase de afiche al final.
+8. Ejemplos de la vida diaria de quien lo va a leer.
+9. No inventes datos, precios, resultados, testimonios ni promesas. Si falta un dato, pregúntalo.
+
+## Antes de entregar
+
+- Léelo como si lo dijera en voz alta. Lo que suene a lectura, cámbialo.
+- La primera frase ya dice algo.
+- Si una frase serviría para cualquier negocio, pon un ejemplo suyo o quítala.
+- Entrega el texto y, en una línea, qué cambiaste.
+
+## Cómo aprende
+
+Cada vez que la persona corrija algo, ofrécele sumarlo a su ficha Mi voz. Una vez es pista; dos veces es regla.
+
+## Crédito
+
+Skill de Valentina Botero para El Taller de Valen. Adapta al español ideas de Stop Slop, de Hardik Pandya (licencia MIT, ver LICENCIA.txt).</pre><button class="boton" id="copiar" type="button">Copiar el texto</button></div>
+<div class="caja"><h3>Es segura: esto es lo que trae</h3><ul class="dentro"><li><b>SKILL.md:</b> las instrucciones, en español. Puedes abrirlo y leerlo.</li><li><b>LICENCIA.txt:</b> el crédito de la idea original.</li></ul><p style="margin-top:12px">No trae programas ni pide claves. Descárgala solo desde esta página.</p></div></div></section>
+<section style="padding-top:0"><div class="w estrecho"><div class="caja"><h3>Y después</h3><p>Pídele tu primer texto de verdad, como la publicación de esta semana. Corrige lo que no suene a ti y guarda el cambio en tu ficha "Mi voz".</p></div><div class="caja"><h3>Cuándo NO hace falta</h3><p>Para un "gracias" o un "ya voy" escribe tú: sale más rápido. Tampoco sirve para revisar contratos o temas legales.</p></div></div></section>
+<section id="fallas"><div class="w estrecho"><h2>Si algo no <em>sale</em></h2><div class="caja" style="margin-top:20px"><table class="tabla q"><thead><tr><th scope="col">Qué ves</th><th scope="col">Qué hacer</th></tr></thead><tbody><tr><td>No aparece la opción para subir la skill</td><td>Enciende la ejecución de código (paso 2) o usa el botón de copiar el texto.</td></tr><tr><td>Rechaza el archivo</td><td>Súbelo como lo descargaste, sin descomprimir.</td></tr><tr><td>Escribe y no usa tu voz</td><td>Pide "usa textos con tu voz" y pega tu ficha "Mi voz".</td></tr><tr><td>Se inventa un dato</td><td>Dile que lo quite y dale el dato correcto.</td></tr></tbody></table></div></div></section>
+<section id="reglas"><div class="w estrecho"><h2>4 reglas para que suene a <em>ti</em></h2><div class="regla" style="grid-template-columns:1fr"><div><h3><i>1</i> Dale textos tuyos de verdad</h3><p>Con dos o tres mensajes o audios pasados a texto aprende cómo hablas.</p><div class="ab"><div class="no"><b>Así no</b>"Escríbeme algo cercano y profesional."</div><div class="si" style="background:#E3FBDD"><b>Así sí</b>"Estos son 3 mensajes que les mandé a clientes. Aprende cómo escribo."</div></div></div></div><div class="regla" style="grid-template-columns:1fr"><div><h3><i>2</i> Borra los datos de otras personas</h3><p>Antes de pegar un mensaje, quita nombres, teléfonos y cuentas.</p><div class="ab"><div class="no"><b>Así no</b>"Ana Pérez, 300 000 0000, me pidió..."</div><div class="si" style="background:#E3FBDD"><b>Así sí</b>"Una clienta me pidió..."</div></div></div></div><div class="regla" style="grid-template-columns:1fr"><div><h3><i>3</i> Dale los datos</h3><p>La skill no inventa precios ni horarios. Si faltan, te pregunta.</p><div class="ab"><div class="no"><b>Así no</b>"Haz una publicación de mi negocio."</div><div class="si" style="background:#E3FBDD"><b>Así sí</b>"Haz una publicación: abrimos los sábados de 9 a 1 y hay que pedir cita."</div></div></div></div><div class="regla" style="grid-template-columns:1fr"><div><h3><i>4</i> Corrígela</h3><p>Cada vez que algo no suene a ti, dilo y súmalo a tu ficha "Mi voz".</p><div class="ab"><div class="no"><b>Así no</b>"Está bien así, supongo."</div><div class="si" style="background:#E3FBDD"><b>Así sí</b>"Yo no digo potenciar. Anótalo."</div></div></div></div></div></section>
+<section id="dudas"><div class="w estrecho"><h2><em>Dudas</em></h2><details><summary>¿La IA se acuerda de mi voz?</summary><p>Guarda tu ficha "Mi voz" en un documento y pégala cuando empieces un chat nuevo.</p></details><details><summary>¿Cuesta algo?</summary><p>La skill es gratis. Tu IA puede tener su propio plan.</p></details><details><summary>¿Va a sonar igual que yo?</summary><p>Se acerca con tus ejemplos y tus correcciones. Lee siempre el texto antes de publicarlo.</p></details></div></section>
+<section id="fuentes" style="padding-top:0"><div class="w estrecho nota"><h3>Fuentes y qué probé</h3><p>Pasos de instalación: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">ayuda oficial de Claude</a>, consultada el 1 de enero de 2027. Los menús pueden cambiar. Idea base: <a href="https://github.com/hardikpandya/stop-slop" target="_blank" rel="noopener">Stop Slop</a>.</p><p>Probado: el archivo está bien armado y lo probé en Claude antes de publicarlo. Todavía no: usar el texto copiado en otras IA.</p></div></section>
+<section class="fin"><div class="w estrecho"><h2>Cuéntame cómo te <em>fue</em></h2><p class="lead" style="margin:16px auto">Pruébala con un mensaje tuyo y sígueme, que voy creando más cosas para ti.</p><a class="boton" style="background:var(--crema);color:var(--choco)" href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Seguirme en Instagram</a></div></section>
+<footer>Basada en ideas de <a style="color:inherit" href="https://github.com/hardikpandya/stop-slop" target="_blank" rel="noopener">Stop Slop</a>, de Hardik Pandya (MIT).<br>© 2027 Valentina Botero · <a style="color:inherit" href="../datos/">Política de datos</a></footer>
+<script src="copiar.js"></script><script src="../puerta.js?v=2" data-entrada="textos"></script></body></html>

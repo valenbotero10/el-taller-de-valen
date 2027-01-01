@@ -3,6 +3,7 @@
 const RECURSOS = {
   inicio: { nombre: "el Taller", enlace: "" },
   monedin: { nombre: "Monedín", enlace: "monedin/guia/" },
+  textos: { nombre: "Textos con tu voz", enlace: "textos-con-tu-voz/" },
   whatsapp: { nombre: "la guía de WhatsApp", enlace: "whatsapp/" },
 };
 const guardar = (k, v) => { try { localStorage.setItem("taller-" + k, v); } catch {} };

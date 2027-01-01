@@ -9,7 +9,7 @@ header{padding:26px 0 24px}.marca{display:flex;align-items:center;gap:12px;font-
 h1{font-size:clamp(38px,10.5vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:26px 0 12px;text-wrap:balance}header p{font-size:18px;max-width:27em}
 .buscar{display:flex;align-items:center;gap:10px;background:var(--clara);border:1.5px solid var(--arena);border-radius:60px;padding:0 18px;margin-top:22px}.buscar svg{width:22px;height:22px;flex:none}
 .buscar input{flex:1;border:0;background:none;font:500 16px Jakarta,sans-serif;color:var(--choco);padding:16px 0;outline-offset:6px}
-.cats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cat{width:100%;height:100%;display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center;gap:10px 4px;text-align:left;font:inherit;color:var(--choco);background:var(--clara);border:1.5px solid var(--arenac);border-radius:20px;padding:14px 12px;cursor:pointer}
 .cat:hover{border-color:var(--terra)}.cat svg{width:28px;height:28px;color:var(--terra)}.cat .n{font:italic 30px/1 Titulo,serif;color:var(--rojo);justify-self:end}.cat strong,.cat small{grid-column:1/-1}.cat strong{font-size:17px;line-height:1}.cat small{font-size:12.5px;line-height:1.35}
 #recursos{padding:30px 0 46px}.filtros{display:flex;gap:8px;flex-wrap:wrap;scroll-margin-top:16px;margin-bottom:8px}
