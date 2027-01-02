@@ -71,6 +71,8 @@ button{cursor:pointer;border:0;background:none}
 .gasto small{display:block;font-size:12.5px}
 .vacio{padding:12px 0;font-size:14px}
 #tablero>.vacio,#grupos>.vacio,#deudas>.vacio{background:var(--clara);border:1px solid var(--arenac);border-radius:16px;padding:14px}
+/* franja suave: lo que pasa por debajo del botón se desvanece y no se ve encimado */
+body::after{content:"";position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 58px);height:84px;background:linear-gradient(transparent,var(--crema) 55%);pointer-events:none;z-index:1}
 .mas{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 72px);background:var(--terra);color:#fff;font-weight:800;font-size:15px;border-radius:99px;padding:0 22px;min-height:46px;white-space:nowrap;box-shadow:0 4px 12px rgba(43,26,20,.2);z-index:2}
 nav{position:fixed;inset:auto 0 0;background:var(--clara);border-top:1px solid var(--arenac);display:flex;justify-content:center;padding:4px 8px calc(env(safe-area-inset-bottom) + 4px);z-index:2}
 nav button{flex:1;max-width:150px;min-height:52px;font-size:12.5px;font-weight:600}
@@ -168,10 +170,6 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;background:#fff
 .lista-si{padding-left:20px}.lista-si li{margin-bottom:9px}
 .redes{display:inline-flex;gap:8px}
 .redes a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--choco);color:var(--crema);font-weight:700;font-size:14px;text-decoration:none}
-.regalo{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;font-size:12.5px}
-.regalo b{font-weight:600;white-space:nowrap}
-.regalo .redes{gap:12px}
-.regalo .redes a{padding:0;font-size:12.5px;background:none;color:var(--rojo);text-decoration:underline}
 .credito .redes{display:flex;justify-content:center;margin-top:8px}
 .firma .redes{margin:10px 0}
 .tope{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
@@ -232,7 +230,6 @@ body.dos #masPago{left:calc(50% + 5px)}
 
 <main id="p-mes">
   <div class="tope"><h1 id="saludo"></h1><button class="ayuda" data-guia="mes" aria-label="Ayuda: cómo se usa">Ayuda</button></div>
-  <div class="regalo"><b>@valenbotero_oficial</b><span class="redes"><a href="https://www.instagram.com/valenbotero_oficial/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valenbotero_oficial" target="_blank" rel="noopener">TikTok</a></span></div>
   <div class="mes">
     <button class="redondo" id="antes" aria-label="Mes anterior">‹</button>
     <b id="nombreMes"></b>
